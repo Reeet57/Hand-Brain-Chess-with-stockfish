@@ -101,3 +101,10 @@ canvas.style = "border:1px solid #0F0000;";
 
 canvas.width = 400;
 canvas.height = 400;
+
+
+var board1 = Chessboard('board1', 'start')
+
+board1.move("e2-e4")
+board1.move("e7-e6")
+board1.move("d1-d4")
