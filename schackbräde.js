@@ -21,22 +21,31 @@ var config = {
   draggable: true,
   onDrop: (source, target, piece, newPosition, oldPosition) => {
     console.log(
-      Object.keys(oldPosition).length,
-      Object.keys(newPosition).length
+      {oldPosition, newPosition, source, target, piece}
     );
-    if (Object.keys(oldPosition).length !== Object.keys(newPosition).length) {
+    if (target === "offboard") {
       return "snapback";
-      // den gamla positionen och den nya positionen är objekt, om dessa inte har lika antal element så  är enn pjäs
-      //utanför spelplanen, då ska turen inte bytas
+      //om rutan man flyttar till är utanför spelplanen är draget ogiltigt
     }
     if (isWhite(piece) !== gameState.whiteTurn) {
       return "snapback";
     }
-    if (newPosition === oldPosition) {
+    if (source === target) {
       return "snapback";
+       // om den nya rutan är samma som den gamla rutan så ska inget drag göras
     }
-    // om den nya rutan är samma som den gamla rutan så ska inget drag göras
+    let targetPiece = oldPosition[target]
+    if (targetPiece){
+      if (isWhite(targetPiece) === gameState.whiteTurn) {
+        return "snapback";
+      }
+    }
+   
     gameState.whiteTurn = !gameState.whiteTurn;
+    //byt vems tur det är
+
+    document.getElementById("turn").innerText=gameState.whiteTurn?"Vit":"Svart"
+    //skriver vems tur det är på skärmen
   },
 };
 // configurerar allt som finns i javascriptslänkarna
