@@ -6,51 +6,35 @@
  *gjort av Walter Wingh
  **********************************************************************/
 
-function isWhite(piece) {
-  return piece[0] === "w";
-}
-//bestämer om en pjäs är svart eller vit
+ import { Chess } from 'https://unpkg.com/chess.js@1.1.0/dist/esm/chess.js'
+ let chess = new Chess()
 
-const gameState = {
-  whiteTurn: true,
-};
-//vems drag det är
-
-var config = {
+let config = {
   position: "start",
   draggable: true,
   onDrop: (source, target, piece, newPosition, oldPosition) => {
     console.log(
-      {oldPosition, newPosition, source, target, piece}
+      {oldPosition, newPosition, source, target, piece},
+      chess.turn()
     );
-    if (target === "offboard") {
-      return "snapback";
-      //om rutan man flyttar till är utanför spelplanen är draget ogiltigt
+    try {
+      chess.move({ from: source, to: target })
+    } catch (err) {
+     return "snapback"
     }
-    if (isWhite(piece) !== gameState.whiteTurn) {
-      return "snapback";
-    }
-    if (source === target) {
-      return "snapback";
-       // om den nya rutan är samma som den gamla rutan så ska inget drag göras
-    }
-    let targetPiece = oldPosition[target]
-    if (targetPiece){
-      if (isWhite(targetPiece) === gameState.whiteTurn) {
-        return "snapback";
-      }
-    }
-   
-    gameState.whiteTurn = !gameState.whiteTurn;
-    //byt vems tur det är
-
-    document.getElementById("turn").innerText=gameState.whiteTurn?"Vit":"Svart"
+    board.position(chess.fen(), false)
+if (chess.turn() === "w"){
+  document.getElementById("turn").innerText="vit"
+} else{
+  document.getElementById("turn").innerText="svart"
+}
     //skriver vems tur det är på skärmen
   },
 };
 // configurerar allt som finns i javascriptslänkarna
 
-var board = Chessboard("board", config);
+let board = Chessboard("board", config);
+
 
 function resizeBoard() {
   const boarddiv = document.getElementById("container");
@@ -65,9 +49,11 @@ resizeBoard();
 // ger schackbrädets storlek. marginalen fick jag genom att ta (totala bredden minus brädets storlek) delat med två
 
 function playGame() {
+  chess = new Chess()
   board.start(true);
-  gameState.whiteTurn = true;
+  board.position(chess.fen()) 
 }
 document.getElementById("start").addEventListener("click", playGame);
 playGame();
 // knapp för at starta om brädet
+
