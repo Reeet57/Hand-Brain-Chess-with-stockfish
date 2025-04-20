@@ -27,11 +27,12 @@ function squareToColNumber(square){
 } 
 
 let config = {
+  //configurerar kod från chessbord.js
   position: "start",
   draggable: true,
   onDrop: function (source, target, piece, newPosition, oldPosition) {
     console.log(
-      {oldPosition, newPosition, source, target, piece},
+      { oldPosition, newPosition, source, target, piece },
       chess.turn()
     );
 
@@ -135,9 +136,8 @@ resizeBoard();
 function playGame() {
   chess = new Chess("rnbqkb1r/pppp2Pp/2n5/8/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 5")
   board.start(true);
-  board.position(chess.fen()) 
+  board.position(chess.fen());
 }
 document.getElementById("start").addEventListener("click", playGame);
 playGame();
 // knapp för at starta om brädet
-
