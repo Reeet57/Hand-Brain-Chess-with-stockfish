@@ -1,0 +1,18 @@
+#promo {
+    display: none;
+    position: absolute;
+    background-color: bisque;
+    text-align: center;
+    font-family: sans-serif;
+    cursor: pointer;
+    user-select: none;
+}
+#promo > div {
+padding: 8px;
+}
+#promo-queen:hover, #promo-bishop:hover, #promo-rook:hover, #promo-knight:hover{
+    background-color: coral;
+}
+#promo-cancel:hover{
+    background-color: red;
+}
