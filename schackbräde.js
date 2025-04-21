@@ -62,10 +62,16 @@ let board = Chessboard("board", config);
 
 function updateBoardPosition(){
   board.position(chess.fen(), false)
+  console.log("Det är nu " + chess.turn())
+
   if (chess.turn() === "w"){
     document.getElementById("turn").innerText="vit"
   } else{
     document.getElementById("turn").innerText="svart"
+    getBestMove(chess.fen(),function(bestMove){
+      chess.move(bestMove)
+      updateBoardPosition()
+    });
   }
       //skriver vems tur det är på skärmen
 }
@@ -134,10 +140,12 @@ resizeBoard();
 // ger schackbrädets storlek. marginalen fick jag genom att ta (totala bredden minus brädets storlek) delat med två
 
 function playGame() {
-  chess = new Chess("rnbqkb1r/pppp2Pp/2n5/8/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 5")
+  chess = new Chess() //"rnbqkb1r/pppp2Pp/2n5/8/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 5")
   board.start(true);
   board.position(chess.fen());
 }
 document.getElementById("start").addEventListener("click", playGame);
 playGame();
 // knapp för at starta om brädet
+
+console.log(getBestMove)
