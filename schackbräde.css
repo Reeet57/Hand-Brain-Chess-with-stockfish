@@ -1,5 +1,7 @@
 #promo {
     display: none;
+    /* promoverings alternativen ska ju inte synas hela tiden, där av börjar jag med att gömma dem
+    */
     position: absolute;
     background-color: bisque;
     text-align: center;
