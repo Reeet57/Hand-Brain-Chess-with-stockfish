@@ -8,6 +8,8 @@
 
 import { Chess } from "https://unpkg.com/chess.js@1.1.0/dist/esm/chess.js";
 
+const gameStatusDiv = document.getElementById("game-status")
+
 // Element för promoveringsmenyn
 const promoDiv = document.getElementById("promo");
 const promoQueenDiv = document.getElementById("promo-queen");
@@ -32,6 +34,14 @@ function squareToRowNumber(square) {
 function squareToColNumber(square) {
   let file = square[1];
   return parseInt(file, 10);
+}
+
+function getSideName(side) {
+  if (side === "w") {
+    return "Vit"
+  } else {
+    return "Svart"
+  }
 }
 
 // Konfiguration för schackbrädet
@@ -72,7 +82,9 @@ let config = {
 
     // Utför draget och uppdatera brädet
     chess.move({ from: source, to: target });
+
     updateBoardPosition();
+
   },
 };
 
@@ -82,14 +94,20 @@ let board = Chessboard("board", config);
 // Uppdaterar brädets position och visar vems tur det är
 function updateBoardPosition() {
   board.position(chess.fen(), false);
-  console.log("Det är nu " + chess.turn());
+
+  if (chess.isGameOver()){
+    if (chess.isDraw()){
+      gameStatusDiv.innerText = "Det blev remi"
+    } else {
+      gameStatusDiv.innerText = getSideName(chess.turn()) + " förlorar"
+    }
+    return
+  }
 
   // Uppdaterar texten för vems tur det är
-  if (chess.turn() === "w") {
-    document.getElementById("turn").innerText = "vit";
-  } else {
-    document.getElementById("turn").innerText = "svart";
-
+  gameStatusDiv.innerText = getSideName(chess.turn()) + "s drag";
+  
+  if (chess.turn() === "b") {
     // Beräknar bästa draget för svart med hjälp av Stockfish
     getBestMove(chess.fen(), function (bestMove) {
       chess.move(bestMove);
