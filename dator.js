@@ -6,10 +6,20 @@ function getBestMove(fenPosition, onBestMove) {
   stockfish.onmessage = function (event) {
     console.log(event.data);
     if (event.data.startsWith("bestmove ")) {
-      let from = event.data.substr("bestmove ".length, 2);
-      let to = event.data.substr("bestmove xx".length, 2);
-      onBestMove({ from, to });
-    } // stockfish ger bestMove i consolen som "bestmove g8f6" vilket betyder från g8 till f6
+      // stockfish ger bästa draget med deta format:
+      // bestmove f2g1q ponder f3g1
+      // bestmove g8f6 ponder b3c5
+      // vi vill plocka ut rutorna från och till, samt eventuellt vilken pjäs som ska promoveras till
+      let from = event.data[9] + event.data[10]
+      let to = event.data[11] + event.data[12]
+      let promoPiece = event.data[13]
+
+      if (promoPiece === " "){
+        onBestMove({ from, to });
+      } else {
+        onBestMove({from, to, promotion: promoPiece})
+      }
+    } 
   };
 
   stockfish.postMessage("position fen " + fenPosition);
