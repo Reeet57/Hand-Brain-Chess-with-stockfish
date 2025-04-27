@@ -177,15 +177,19 @@ function resizeBoard() {
   // Justerar storleken på promoveringsmenyn
   let squareSize = boardSize / 8;
   promoDiv.style.width = squareSize + "px";
+
+  // Uppdaterar spelar uin
+  resizePlayerUi(boardSize)
 }
 window.addEventListener("resize", resizeBoard);
 resizeBoard();
 
 // Startar ett nytt spel
 function playGame() {
+  createPlayerSelectionUi()
   chess = new Chess(); // Skapar ett nytt schackspel
   board.start(true); // Återställer brädet till startpositionen
-  board.position(chess.fen()); // Uppdaterar brädets position
+  updateBoardPosition(); // Uppdaterar brädets position
 }
 document.getElementById("start").addEventListener("click", playGame);
 playGame(); // Startar spelet vid sidladdning

@@ -17,3 +17,37 @@ padding: 8px;
 #promo-cancel:hover{
     background-color: red;
 }
+
+#white-hand {
+    position: absolute;
+    width: 250px;
+    height: 125px;
+    left: 700px;
+    top: 575px;
+    background-color: rgb(192, 192, 192);
+}
+#white-brain {
+    position: absolute;
+    width: 250px;
+    height: 125px;
+    left: -250px;
+    top: 575px;
+    background-color: rgb(192, 192, 192);
+}
+#black-hand {
+    position: absolute;
+    width: 250px;
+    height: 125px;
+    left: 700px;
+    top: 0px;
+    background-color: rgb(192, 192, 192);
+}
+#black-brain {
+    position: absolute;
+    width: 250px;
+    height: 125px;
+    left: -250px;
+    top: 0px;
+    background-color: rgb(192, 192, 192);
+}
+
