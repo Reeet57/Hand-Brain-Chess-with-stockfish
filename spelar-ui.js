@@ -15,7 +15,7 @@ function resizePlayerUi(boardSize){
 function createPlayerUi(uiDiv){
     // Tar bort tidigare ui element
     uiDiv.innerHTML = ""
-    
+
     let titelDiv = document.createElement("div")
     titelDiv.className = "titel"
     if (uiDiv === whiteBrainDiv){
@@ -44,6 +44,23 @@ function createPlayerUi(uiDiv){
         let playerTypeDiv = document.createElement("div")
         playerTypeDiv.innerText = "Dator"
         titelDiv.appendChild(playerTypeDiv)
+        if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
+            createBrainUi(uiDiv)
+        }  
+
+        if (uiDiv === whiteBrainDiv){
+            currentGame.whiteBrainType = "stockfish"
+        }
+        if (uiDiv === whiteHandDiv){
+           currentGame.whiteHandType = "stockfish"
+        }
+        if (uiDiv === blackBrainDiv){
+            currentGame.blackBrainType = "stockfish"
+        }
+        if (uiDiv === blackHandDiv){
+            currentGame.blackHandType = "stockfish"
+        }
+        
     }
     humanButton.onclick = function (){
         stockfishButton.style.display = "none"
@@ -51,16 +68,60 @@ function createPlayerUi(uiDiv){
         let playerTypeDiv = document.createElement("div")
         playerTypeDiv.innerText = "Spelare"
         titelDiv.appendChild(playerTypeDiv)
+        if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
+            createBrainUi(uiDiv)
+        }
+
+        if (uiDiv === whiteBrainDiv){
+            currentGame.whiteBrainType = "human"
+        }
+        if (uiDiv === whiteHandDiv){
+           currentGame.whiteHandType = "human"
+        }
+        if (uiDiv === blackBrainDiv){
+            currentGame.blackBrainType = "human"
+        }
+        if (uiDiv === blackHandDiv){
+            currentGame.blackHandType = "human"
+        }
     }
     
 
     uiDiv.appendChild(stockfishButton)
     uiDiv.appendChild(humanButton)
 
+   
 }
 function createPlayerSelectionUi(){
     createPlayerUi(whiteBrainDiv)
     createPlayerUi(whiteHandDiv)
     createPlayerUi(blackBrainDiv)
     createPlayerUi(blackHandDiv)
+}
+
+function createBrainUi(uiDiv){
+    let p = document.createElement("div")
+    let n = document.createElement("div")
+    let b = document.createElement("div")
+    let r = document.createElement("div")
+    let q = document.createElement("div")
+    let k = document.createElement("div")
+
+    p.innerText = "Bonde"
+    n.innerText = "Springare"
+    b.innerText = "Löpare"
+    r.innerText = "Torn"
+    q.innerText = "Dam"
+    k.innerText = "Kung"
+
+    p.onclick = function(){
+
+    }
+
+    uiDiv.appendChild(p)
+    uiDiv.appendChild(n)
+    uiDiv.appendChild(b)
+    uiDiv.appendChild(r)
+    uiDiv.appendChild(q)
+    uiDiv.appendChild(k)
 }
