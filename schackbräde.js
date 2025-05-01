@@ -8,7 +8,7 @@
 
 import { Chess } from "https://unpkg.com/chess.js@1.1.0/dist/esm/chess.js";
 
-const gameStatusDiv = document.getElementById("game-status")
+const gameStatusDiv = document.getElementById("game-status");
 
 // Element för promoveringsmenyn
 const promoDiv = document.getElementById("promo");
@@ -18,18 +18,51 @@ const promoBishopDiv = document.getElementById("promo-bishop");
 const promoKnightDiv = document.getElementById("promo-knight");
 const promoCancelDiv = document.getElementById("promo-cancel");
 
-// Skapar ett nytt schackspel med hjälp av Chess.js
-let currentGame = {
-  chessLogic: new Chess(),
+function newGameState() {
+  return {
+    chessLogic: new Chess(), // Skapar en ny instans av schacklogiken
+    whiteBrainType: undefined,
+    whiteHandType: undefined,
+    blackBrainType: undefined,
+    blackHandType: undefined,
+    whiteBrainPiece: undefined,
+    blackBrainPiece: undefined,
 
-  whiteBrainType: undefined,
-  whiteHandPlayer: undefined,
-  blackBrainType: undefined,
-  blackHandType: undefined,
-
-  whiteBrainPiece: undefined,
-  blackBrainPiece: undefined
+    getTurn: function () {
+      let side = "white";
+      let player = "brain";
+      let type = "human";
+      if (this.chessLogic.turn() === "b") {
+        side = "black";
+        if (this.blackBrainPiece) {
+          player = "hand";
+          type = this.blackHandType;
+        } else {
+          player = "brain";
+          type = this.blackBrainType;
+        }
+      } else {
+        side = "white";
+        if (this.whiteBrainPiece) {
+          player = "hand";
+          type = this.whiteHandType;
+        } else {
+          player = "brain";
+          type = this.whiteBrainType;
+        }
+      }
+      return {
+        turn: side + "-" + player,
+        side, // Hämtar den aktuella spelaren (vit eller svart)
+        player,
+        type,
+      };
+    },
+  };
 }
+
+// Skapar ett nytt schackspel med hjälp av Chess.js
+let currentGame = newGameState();
 
 // Mappning av kolumnbokstäver till radnummer
 let rankToRowNumber = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8 };
@@ -48,9 +81,9 @@ function squareToColNumber(square) {
 
 function getSideName(side) {
   if (side === "w") {
-    return "Vit"
+    return "Vit";
   } else {
-    return "Svart"
+    return "Svart";
   }
 }
 
@@ -82,7 +115,11 @@ let config = {
         function (choice) {
           console.log("promo Complete", choice);
           if (choice) {
-            currentGame.chessLogic.move({ from: source, to: target, promotion: choice });
+            currentGame.chessLogic.move({
+              from: source,
+              to: target,
+              promotion: choice,
+            });
           }
           updateBoardPosition();
         }
@@ -94,7 +131,6 @@ let config = {
     currentGame.chessLogic.move({ from: source, to: target });
 
     updateBoardPosition();
-
   },
 };
 
@@ -105,24 +141,30 @@ let board = Chessboard("board", config);
 function updateBoardPosition() {
   board.position(currentGame.chessLogic.fen(), false);
 
-  if (currentGame.chessLogic.isGameOver()){
-    if (currentGame.chessLogic.isDraw()){
-      gameStatusDiv.innerText = "Det blev remi"
+  if (currentGame.chessLogic.isGameOver()) {
+    if (currentGame.chessLogic.isDraw()) {
+      gameStatusDiv.innerText = "Det blev remi";
     } else {
-      gameStatusDiv.innerText = getSideName(currentGame.chessLogic.turn()) + " förlorar"
+      gameStatusDiv.innerText =
+        getSideName(currentGame.chessLogic.turn()) + " förlorar";
     }
-    return
+    return;
   }
 
   // Uppdaterar texten för vems tur det är
-  gameStatusDiv.innerText = getSideName(currentGame.chessLogic.turn()) + "s drag";
-  
-  if (currentGame.chessLogic.turn() === "b") {
-    // Beräknar bästa draget för svart med hjälp av Stockfish
-    getBestMove(currentGame.chessLogic.fen(), function (bestMove) {
-      currentGame.chessLogic.move(bestMove);
-      updateBoardPosition();
-    });
+  gameStatusDiv.innerText =
+    getSideName(currentGame.chessLogic.turn()) + "s drag";
+  let turn = currentGame.getTurn();
+  if (turn.type === "stockfish") {
+    if (turn.player === "brain") {
+      // Beräknar bästa draget med hjälp av Stockfish
+      getBestMove(currentGame.chessLogic.fen(), function (bestMove) {
+        //currentGame.chessLogic.move(bestMove);
+        //updateBoardPosition();
+        let piece = currentGame.chessLogic.get(bestMove.from).type;
+        setBrainSelection(currentGame, piece);
+      });
+    }
   }
 }
 // Beräknar storleken på schackbrädet baserat på fönstrets storlek
@@ -189,19 +231,17 @@ function resizeBoard() {
   promoDiv.style.width = squareSize + "px";
 
   // Uppdaterar spelar uin
-  resizePlayerUi(boardSize)
+  resizePlayerUi(boardSize);
 }
 window.addEventListener("resize", resizeBoard);
 resizeBoard();
 
 // Startar ett nytt spel
 function playGame() {
-  createPlayerSelectionUi()
-  
   // Skapar ett nytt schackspel
-  currentGame.chessLogic = new Chess()
-  currentGame.blackBrainPiece = undefined
-  currentGame.whiteBrainPiece = undefined
+  currentGame = newGameState();
+
+  createPlayerSelectionUi(currentGame);
 
   board.start(true); // Återställer brädet till startpositionen
   updateBoardPosition(); // Uppdaterar brädets position

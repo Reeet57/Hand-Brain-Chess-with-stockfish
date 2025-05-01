@@ -1,127 +1,149 @@
-"use strict"
+"use strict";
 
-const whiteBrainDiv = document.getElementById("white-brain")
-const whiteHandDiv = document.getElementById("white-hand")
-const blackBrainDiv = document.getElementById("black-brain")
-const blackHandDiv = document.getElementById("black-hand")
+const whiteBrainDiv = document.getElementById("white-brain");
+const whiteHandDiv = document.getElementById("white-hand");
+const blackBrainDiv = document.getElementById("black-brain");
+const blackHandDiv = document.getElementById("black-hand");
 
-function resizePlayerUi(boardSize){
-    let uiHeight = 125
-    whiteBrainDiv.style.top = (boardSize - uiHeight) +"px"
-    whiteHandDiv.style.top = (boardSize - uiHeight) +"px"
-    whiteHandDiv.style.left = boardSize +"px"
-    blackHandDiv.style.left = boardSize +"px"
+function resizePlayerUi(boardSize) {
+  let uiHeight = 125;
+  whiteBrainDiv.style.top = boardSize - uiHeight + "px";
+  whiteHandDiv.style.top = boardSize - uiHeight + "px";
+  whiteHandDiv.style.left = boardSize + "px";
+  blackHandDiv.style.left = boardSize + "px";
 }
-function createPlayerUi(uiDiv){
-    // Tar bort tidigare ui element
-    uiDiv.innerHTML = ""
+function createPlayerUi(game, uiDiv) {
+  // Tar bort tidigare ui element
+  uiDiv.innerHTML = "";
 
-    let titelDiv = document.createElement("div")
-    titelDiv.className = "titel"
-    if (uiDiv === whiteBrainDiv){
-        titelDiv.innerText = "Vit hjärna"
+  let titelDiv = document.createElement("div");
+  titelDiv.className = "titel";
+  if (uiDiv === whiteBrainDiv) {
+    titelDiv.innerText = "Vit hjärna";
+  }
+  if (uiDiv === whiteHandDiv) {
+    titelDiv.innerText = "Vit hand";
+  }
+  if (uiDiv === blackBrainDiv) {
+    titelDiv.innerText = "Svart hjärna";
+  }
+  if (uiDiv === blackHandDiv) {
+    titelDiv.innerText = "Svart hand";
+  }
+
+  uiDiv.appendChild(titelDiv);
+
+  let stockfishButton = document.createElement("button");
+  let humanButton = document.createElement("button");
+  stockfishButton.innerText = "Dator";
+  humanButton.innerText = "Spelare";
+
+  function onButtonClick(playerType, playerTypeText) {
+    stockfishButton.style.display = "none";
+    humanButton.style.display = "none";
+    let playerTypeDiv = document.createElement("div");
+    playerTypeDiv.innerText = playerTypeText;
+    titelDiv.appendChild(playerTypeDiv);
+    if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
+      createBrainUi(game, uiDiv);
     }
-    if (uiDiv === whiteHandDiv){
-        titelDiv.innerText = "Vit hand"
+
+    if (uiDiv === whiteBrainDiv) {
+      game.whiteBrainType = playerType;
     }
-    if (uiDiv === blackBrainDiv){
-        titelDiv.innerText = "Svart hjärna"
+    if (uiDiv === whiteHandDiv) {
+      game.whiteHandType = playerType;
     }
-    if (uiDiv === blackHandDiv){
-        titelDiv.innerText = "Svart hand"
+    if (uiDiv === blackBrainDiv) {
+      game.blackBrainType = playerType;
     }
-
-    uiDiv.appendChild(titelDiv)
-
-    let stockfishButton = document.createElement("button")
-    let humanButton = document.createElement("button")
-    stockfishButton.innerText = "Dator"
-    humanButton.innerText = "Spelare"
-
-    stockfishButton.onclick = function (){
-        stockfishButton.style.display = "none"
-        humanButton.style.display = "none"
-        let playerTypeDiv = document.createElement("div")
-        playerTypeDiv.innerText = "Dator"
-        titelDiv.appendChild(playerTypeDiv)
-        if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
-            createBrainUi(uiDiv)
-        }  
-
-        if (uiDiv === whiteBrainDiv){
-            currentGame.whiteBrainType = "stockfish"
-        }
-        if (uiDiv === whiteHandDiv){
-           currentGame.whiteHandType = "stockfish"
-        }
-        if (uiDiv === blackBrainDiv){
-            currentGame.blackBrainType = "stockfish"
-        }
-        if (uiDiv === blackHandDiv){
-            currentGame.blackHandType = "stockfish"
-        }
-        
+    if (uiDiv === blackHandDiv) {
+      game.blackHandType = playerType;
     }
-    humanButton.onclick = function (){
-        stockfishButton.style.display = "none"
-        humanButton.style.display = "none"
-        let playerTypeDiv = document.createElement("div")
-        playerTypeDiv.innerText = "Spelare"
-        titelDiv.appendChild(playerTypeDiv)
-        if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
-            createBrainUi(uiDiv)
-        }
+  }
 
-        if (uiDiv === whiteBrainDiv){
-            currentGame.whiteBrainType = "human"
-        }
-        if (uiDiv === whiteHandDiv){
-           currentGame.whiteHandType = "human"
-        }
-        if (uiDiv === blackBrainDiv){
-            currentGame.blackBrainType = "human"
-        }
-        if (uiDiv === blackHandDiv){
-            currentGame.blackHandType = "human"
-        }
-    }
-    
+  stockfishButton.onclick = function () {
+    onButtonClick("stockfish", "Dator");
+  };
+  humanButton.onclick = function () {
+    onButtonClick("human", "Spelare");
+  };
 
-    uiDiv.appendChild(stockfishButton)
-    uiDiv.appendChild(humanButton)
-
-   
+  uiDiv.appendChild(stockfishButton);
+  uiDiv.appendChild(humanButton);
 }
-function createPlayerSelectionUi(){
-    createPlayerUi(whiteBrainDiv)
-    createPlayerUi(whiteHandDiv)
-    createPlayerUi(blackBrainDiv)
-    createPlayerUi(blackHandDiv)
+function createPlayerSelectionUi(game) {
+  createPlayerUi(game, whiteBrainDiv);
+  createPlayerUi(game, whiteHandDiv);
+  createPlayerUi(game, blackBrainDiv);
+  createPlayerUi(game, blackHandDiv);
 }
 
-function createBrainUi(uiDiv){
-    let p = document.createElement("div")
-    let n = document.createElement("div")
-    let b = document.createElement("div")
-    let r = document.createElement("div")
-    let q = document.createElement("div")
-    let k = document.createElement("div")
+function setBrainSelection(game, piece) {
+  let side = game.getTurn().side;
+  let p = document.getElementById("p-" + side);
+  let n = document.getElementById("n-" + side);
+  let b = document.getElementById("b-" + side);
+  let r = document.getElementById("r-" + side);
+  let q = document.getElementById("q-" + side);
+  let k = document.getElementById("k-" + side);
 
-    p.innerText = "Bonde"
-    n.innerText = "Springare"
-    b.innerText = "Löpare"
-    r.innerText = "Torn"
-    q.innerText = "Dam"
-    k.innerText = "Kung"
+  p.style.backgroundColor = "white";
+  n.style.backgroundColor = "white";
+  b.style.backgroundColor = "white";
+  r.style.backgroundColor = "white";
+  q.style.backgroundColor = "white";
+  k.style.backgroundColor = "white";
+  document.getElementById(piece + "-" + side).style.backgroundColor =
+    "lightblue";
+  if (side === "white") {
+    game.whiteBrainPiece = piece;
+  } else {
+    game.blackBrainPiece = piece;
+  }
+}
 
-    p.onclick = function(){
+function createBrainUi(game, uiDiv) {
+  let side = "white";
+  if (uiDiv === blackBrainDiv) {
+    side = "black";
+  }
 
+  let p = document.createElement("div");
+  p.id = "p-" + side;
+  let n = document.createElement("div");
+  n.id = "n-" + side;
+  let b = document.createElement("div");
+  b.id = "b-" + side;
+  let r = document.createElement("div");
+  r.id = "r-" + side;
+  let q = document.createElement("div");
+  q.id = "q-" + side;
+  let k = document.createElement("div");
+  k.id = "k-" + side;
+
+  p.innerText = "Bonde";
+  n.innerText = "Springare";
+  b.innerText = "Löpare";
+  r.innerText = "Torn";
+  q.innerText = "Dam";
+  k.innerText = "Kung";
+
+  p.onclick = function () {
+    let turn = game.getTurn();
+    if (
+      turn.side === side &&
+      turn.player === "brain" &&
+      turn.type === "human"
+    ) {
+      setBrainSelection(game, "p");
     }
+  };
 
-    uiDiv.appendChild(p)
-    uiDiv.appendChild(n)
-    uiDiv.appendChild(b)
-    uiDiv.appendChild(r)
-    uiDiv.appendChild(q)
-    uiDiv.appendChild(k)
+  uiDiv.appendChild(p);
+  uiDiv.appendChild(n);
+  uiDiv.appendChild(b);
+  uiDiv.appendChild(r);
+  uiDiv.appendChild(q);
+  uiDiv.appendChild(k);
 }
