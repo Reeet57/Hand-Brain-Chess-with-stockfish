@@ -28,6 +28,12 @@ function newGameState() {
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
 
+    updateGame: function() {
+      if (this.whiteBrainType && this.whiteHandType && this.blackBrainType && this.blackHandType){
+        updateBoardPosition()
+      }
+    }, 
+
     getTurn: function () {
       let side = "white";
       let player = "brain";
@@ -56,12 +62,12 @@ function newGameState() {
         side, // Hämtar den aktuella spelaren (vit eller svart)
         player,
         type,
+
       };
     },
   };
 }
 
-// Skapar ett nytt schackspel med hjälp av Chess.js
 let currentGame = newGameState();
 
 // Mappning av kolumnbokstäver till radnummer
@@ -92,11 +98,11 @@ let config = {
   position: "start", // Startposition för schackbrädet
   draggable: true, // Gör pjäserna dragbara med musen
 
-  onDrop: function (source, target, piece, newPosition, oldPosition) {
-    console.log(
-      { oldPosition, newPosition, source, target, piece },
-      currentGame.chessLogic.turn()
-    );
+  onDrop: function (source, target, sideAndPiece, newPosition, oldPosition) {
+    let turn = currentGame.getTurn()
+    if (turn.player === "brain"){
+      return "snapback"
+    }
     // Hämta giltiga drag från vald ruta
     let validMoves = currentGame.chessLogic
       .moves({ square: source, verbose: true })
@@ -105,6 +111,15 @@ let config = {
     // Om draget inte är giltigt, återställ pjäsen
     if (validMoves.length === 0) {
       return "snapback";
+    }
+
+    let piece = sideAndPiece[1].toLowerCase()
+
+    if (turn.side === "white" && piece !== currentGame.whiteBrainPiece){
+      return "snapback"
+    }
+    if (turn.side === "black" && piece !== currentGame.blackBrainPiece){
+      return "snapback"
     }
 
     // Hantera promovering om draget är en promotion
@@ -126,10 +141,11 @@ let config = {
       );
       return;
     }
+    setBrainSelection(currentGame, undefined)
 
     // Utför draget och uppdatera brädet
     currentGame.chessLogic.move({ from: source, to: target });
-
+  
     updateBoardPosition();
   },
 };

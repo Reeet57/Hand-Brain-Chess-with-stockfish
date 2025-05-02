@@ -60,6 +60,9 @@ function createPlayerUi(game, uiDiv) {
     if (uiDiv === blackHandDiv) {
       game.blackHandType = playerType;
     }
+
+    game.updateGame()
+
   }
 
   stockfishButton.onclick = function () {
@@ -94,8 +97,12 @@ function setBrainSelection(game, piece) {
   r.style.backgroundColor = "white";
   q.style.backgroundColor = "white";
   k.style.backgroundColor = "white";
-  document.getElementById(piece + "-" + side).style.backgroundColor =
+
+  if (piece) {
+    document.getElementById(piece + "-" + side).style.backgroundColor =
     "lightblue";
+  }
+
   if (side === "white") {
     game.whiteBrainPiece = piece;
   } else {
@@ -129,15 +136,38 @@ function createBrainUi(game, uiDiv) {
   q.innerText = "Dam";
   k.innerText = "Kung";
 
-  p.onclick = function () {
+  function selectPiece(piece) {
     let turn = game.getTurn();
     if (
       turn.side === side &&
       turn.player === "brain" &&
       turn.type === "human"
     ) {
-      setBrainSelection(game, "p");
+      setBrainSelection(game, piece);
     }
+  }
+
+  p.onclick = function () {
+    selectPiece("p")
+  };
+  n.onclick = function () {
+    selectPiece("n")
+  };
+
+  b.onclick = function () {
+    selectPiece("b")
+  };
+
+  r.onclick = function () {
+    selectPiece("r")
+  };
+
+  q.onclick = function () {
+    selectPiece("q")
+  };
+
+  k.onclick = function () {
+    selectPiece("k")
   };
 
   uiDiv.appendChild(p);
