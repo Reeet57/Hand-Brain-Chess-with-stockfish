@@ -28,6 +28,12 @@ function newGameState() {
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
 
+    makeHandMove: function (move) {
+      setBrainSelection(this, undefined); // Avmarkerar den valda pjäsen
+      this.chessLogic.move(move); // Gör draget i schacklogiken
+      updateBoardPosition(); // Uppdaterar brädets position
+    },
+
     updateGame: function () {
       if (
         this.whiteBrainType &&
@@ -43,11 +49,13 @@ function newGameState() {
       let side = "white";
       let player = "brain";
       let type = "human";
+      let selectedPiece = undefined;
       if (this.chessLogic.turn() === "b") {
         side = "black";
         if (this.blackBrainPiece) {
           player = "hand";
           type = this.blackHandType;
+          selectedPiece = this.blackBrainPiece;
         } else {
           player = "brain";
           type = this.blackBrainType;
@@ -57,6 +65,7 @@ function newGameState() {
         if (this.whiteBrainPiece) {
           player = "hand";
           type = this.whiteHandType;
+          selectedPiece = this.whiteBrainPiece;
         } else {
           player = "brain";
           type = this.whiteBrainType;
@@ -67,6 +76,7 @@ function newGameState() {
         side, // Hämtar den aktuella spelaren (vit eller svart)
         player,
         type,
+        selectedPiece,
       };
     },
   };
@@ -119,10 +129,8 @@ let config = {
 
     let piece = sideAndPiece[1].toLowerCase();
 
-    if (turn.side === "white" && piece !== currentGame.whiteBrainPiece) {
-      return "snapback";
-    }
-    if (turn.side === "black" && piece !== currentGame.blackBrainPiece) {
+    if (piece !== turn.selectedPiece) {
+      // man får bara flytta den valda pjäsen
       return "snapback";
     }
 
@@ -134,23 +142,21 @@ let config = {
         function (choice) {
           console.log("promo Complete", choice);
           if (choice) {
-            currentGame.chessLogic.move({
+            currentGame.makeHandMove({
               from: source,
               to: target,
               promotion: choice,
             });
+          } else {
+            // Om inget val görs, återställ pjäsen till sin ursprungliga position
+            updateBoardPosition();
           }
-          updateBoardPosition();
         }
       );
       return;
     }
-    setBrainSelection(currentGame, undefined);
 
-    // Utför draget och uppdatera brädet
-    currentGame.chessLogic.move({ from: source, to: target });
-
-    updateBoardPosition();
+    currentGame.makeHandMove({ from: source, to: target });
   },
 };
 
@@ -175,15 +181,35 @@ function updateBoardPosition() {
   gameStatusDiv.innerText =
     getSideName(currentGame.chessLogic.turn()) + "s drag";
   let turn = currentGame.getTurn();
+  console.log("turn", turn);
   if (turn.type === "stockfish") {
     if (turn.player === "brain") {
       // Beräknar bästa draget med hjälp av Stockfish
-      getBestMove(currentGame.chessLogic.fen(), function (bestMove) {
+      getBestMove(currentGame.chessLogic.fen(), undefined, function (bestMove) {
         //currentGame.chessLogic.move(bestMove);
         //updateBoardPosition();
         let piece = currentGame.chessLogic.get(bestMove.from).type;
         setBrainSelection(currentGame, piece);
       });
+    }
+    if (turn.player === "hand") {
+      // Om det är handens tur, hämta giltiga drag för handen
+      let movesForSelectedPiece = currentGame.chessLogic
+        .moves({
+          piece: turn.selectedPiece,
+          verbose: true,
+        })
+        .map(function (move) {
+          return move.lan;
+        });
+
+      getBestMove(
+        currentGame.chessLogic.fen(),
+        movesForSelectedPiece,
+        function (bestMove) {
+          currentGame.makeHandMove(bestMove);
+        }
+      );
     }
   }
 }
@@ -268,5 +294,3 @@ function playGame() {
 }
 document.getElementById("start").addEventListener("click", playGame);
 playGame(); // Startar spelet vid sidladdning
-
-console.log(getBestMove);

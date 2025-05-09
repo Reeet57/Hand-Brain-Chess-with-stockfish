@@ -107,6 +107,8 @@ function setBrainSelection(game, piece) {
   } else {
     game.blackBrainPiece = piece;
   }
+
+  game.updateGame();
 }
 
 function createBrainUi(game, uiDiv) {

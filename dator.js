@@ -2,7 +2,7 @@
 
 let stockfish = new Worker("stockfish.js");
 
-function getBestMove(fenPosition, onBestMove) {
+function getBestMove(fenPosition, limitedMoves, onBestMove) {
   stockfish.onmessage = function (event) {
     console.log(event.data);
     if (event.data.startsWith("bestmove ")) {
@@ -23,5 +23,11 @@ function getBestMove(fenPosition, onBestMove) {
   };
 
   stockfish.postMessage("position fen " + fenPosition);
-  stockfish.postMessage("go depth 15");
+
+  if (limitedMoves && limitedMoves.length > 0) {
+    // Om vi ska begränsa oss till vissa drag, skicka dem till Stockfish för att begränsa sökningen
+    stockfish.postMessage("go depth 15 searchmoves " + limitedMoves.join(" "));
+  } else {
+    stockfish.postMessage("go depth 15");
+  }
 }
