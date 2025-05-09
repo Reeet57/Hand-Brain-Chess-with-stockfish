@@ -10,16 +10,16 @@ function getBestMove(fenPosition, onBestMove) {
       // bestmove f2g1q ponder f3g1
       // bestmove g8f6 ponder b3c5
       // vi vill plocka ut rutorna från och till, samt eventuellt vilken pjäs som ska promoveras till
-      let from = event.data[9] + event.data[10]
-      let to = event.data[11] + event.data[12]
-      let promoPiece = event.data[13]
+      let from = event.data[9] + event.data[10];
+      let to = event.data[11] + event.data[12];
+      let promoPiece = event.data[13];
 
-      if (promoPiece === " "){
+      if (promoPiece === " ") {
         onBestMove({ from, to });
       } else {
-        onBestMove({from, to, promotion: promoPiece})
+        onBestMove({ from, to, promotion: promoPiece });
       }
-    } 
+    }
   };
 
   stockfish.postMessage("position fen " + fenPosition);
