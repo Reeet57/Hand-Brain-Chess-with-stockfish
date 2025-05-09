@@ -28,11 +28,16 @@ function newGameState() {
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
 
-    updateGame: function() {
-      if (this.whiteBrainType && this.whiteHandType && this.blackBrainType && this.blackHandType){
-        updateBoardPosition()
+    updateGame: function () {
+      if (
+        this.whiteBrainType &&
+        this.whiteHandType &&
+        this.blackBrainType &&
+        this.blackHandType
+      ) {
+        updateBoardPosition();
       }
-    }, 
+    },
 
     getTurn: function () {
       let side = "white";
@@ -62,7 +67,6 @@ function newGameState() {
         side, // Hämtar den aktuella spelaren (vit eller svart)
         player,
         type,
-
       };
     },
   };
@@ -99,9 +103,9 @@ let config = {
   draggable: true, // Gör pjäserna dragbara med musen
 
   onDrop: function (source, target, sideAndPiece, newPosition, oldPosition) {
-    let turn = currentGame.getTurn()
-    if (turn.player === "brain"){
-      return "snapback"
+    let turn = currentGame.getTurn();
+    if (turn.player === "brain") {
+      return "snapback";
     }
     // Hämta giltiga drag från vald ruta
     let validMoves = currentGame.chessLogic
@@ -113,13 +117,13 @@ let config = {
       return "snapback";
     }
 
-    let piece = sideAndPiece[1].toLowerCase()
+    let piece = sideAndPiece[1].toLowerCase();
 
-    if (turn.side === "white" && piece !== currentGame.whiteBrainPiece){
-      return "snapback"
+    if (turn.side === "white" && piece !== currentGame.whiteBrainPiece) {
+      return "snapback";
     }
-    if (turn.side === "black" && piece !== currentGame.blackBrainPiece){
-      return "snapback"
+    if (turn.side === "black" && piece !== currentGame.blackBrainPiece) {
+      return "snapback";
     }
 
     // Hantera promovering om draget är en promotion
@@ -141,11 +145,11 @@ let config = {
       );
       return;
     }
-    setBrainSelection(currentGame, undefined)
+    setBrainSelection(currentGame, undefined);
 
     // Utför draget och uppdatera brädet
     currentGame.chessLogic.move({ from: source, to: target });
-  
+
     updateBoardPosition();
   },
 };

@@ -61,8 +61,7 @@ function createPlayerUi(game, uiDiv) {
       game.blackHandType = playerType;
     }
 
-    game.updateGame()
-
+    game.updateGame();
   }
 
   stockfishButton.onclick = function () {
@@ -100,7 +99,7 @@ function setBrainSelection(game, piece) {
 
   if (piece) {
     document.getElementById(piece + "-" + side).style.backgroundColor =
-    "lightblue";
+      "lightblue";
   }
 
   if (side === "white") {
@@ -148,26 +147,26 @@ function createBrainUi(game, uiDiv) {
   }
 
   p.onclick = function () {
-    selectPiece("p")
+    selectPiece("p");
   };
   n.onclick = function () {
-    selectPiece("n")
+    selectPiece("n");
   };
 
   b.onclick = function () {
-    selectPiece("b")
+    selectPiece("b");
   };
 
   r.onclick = function () {
-    selectPiece("r")
+    selectPiece("r");
   };
 
   q.onclick = function () {
-    selectPiece("q")
+    selectPiece("q");
   };
 
   k.onclick = function () {
-    selectPiece("k")
+    selectPiece("k");
   };
 
   uiDiv.appendChild(p);
