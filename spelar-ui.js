@@ -12,6 +12,62 @@ function resizePlayerUi(boardSize) {
   whiteHandDiv.style.left = boardSize + "px";
   blackHandDiv.style.left = boardSize + "px";
 }
+
+function updateGameUi(game) {
+  console.log("updateGameUi", game, game.getTurn());
+  // Uppdaterar användargränssnittet för spelet
+
+  if (!game.whiteBrainType) {
+    blackHandDiv.style.display = "none";
+    blackBrainDiv.style.display = "none";
+    whiteBrainDiv.style.display = "block";
+    whiteHandDiv.style.display = "none";
+  } else if (!game.whiteHandType) {
+    blackHandDiv.style.display = "none";
+    blackBrainDiv.style.display = "none";
+    whiteBrainDiv.style.display = "block";
+    whiteHandDiv.style.display = "block";
+  } else if (!game.blackBrainType) {
+    blackHandDiv.style.display = "none";
+    blackBrainDiv.style.display = "block";
+    whiteBrainDiv.style.display = "block";
+    whiteHandDiv.style.display = "block";
+  } else if (!game.blackHandType) {
+    blackHandDiv.style.display = "block";
+    blackBrainDiv.style.display = "block";
+    whiteBrainDiv.style.display = "block";
+    whiteHandDiv.style.display = "block";
+  } else {
+    let turn = game.getTurn();
+    if (turn.turn === "black-brain") {
+      blackHandDiv.style.display = "none";
+      blackBrainDiv.style.display = "block";
+      whiteBrainDiv.style.display = "none";
+      whiteHandDiv.style.display = "none";
+      setBrainPieceClassName("black", "brainPieceSelection");
+    }
+    if (turn.turn === "white-brain") {
+      blackHandDiv.style.display = "none";
+      blackBrainDiv.style.display = "none";
+      whiteBrainDiv.style.display = "block";
+      whiteHandDiv.style.display = "none";
+      setBrainPieceClassName("white", "brainPieceSelection");
+    }
+    if (turn.turn === "black-hand") {
+      blackHandDiv.style.display = "block";
+      blackBrainDiv.style.display = "block";
+      whiteBrainDiv.style.display = "none";
+      whiteHandDiv.style.display = "none";
+    }
+    if (turn.turn === "white-hand") {
+      blackHandDiv.style.display = "none";
+      blackBrainDiv.style.display = "none";
+      whiteBrainDiv.style.display = "block";
+      whiteHandDiv.style.display = "block";
+    }
+  }
+}
+
 function createPlayerUi(game, uiDiv) {
   // Tar bort tidigare ui element
   uiDiv.innerHTML = "";
@@ -80,9 +136,7 @@ function createPlayerSelectionUi(game) {
   createPlayerUi(game, blackBrainDiv);
   createPlayerUi(game, blackHandDiv);
 }
-
-function setBrainSelection(game, piece) {
-  let side = game.getTurn().side;
+function setBrainPieceClassName(side, className) {
   let p = document.getElementById("p-" + side);
   let n = document.getElementById("n-" + side);
   let b = document.getElementById("b-" + side);
@@ -90,16 +144,20 @@ function setBrainSelection(game, piece) {
   let q = document.getElementById("q-" + side);
   let k = document.getElementById("k-" + side);
 
-  p.style.backgroundColor = "white";
-  n.style.backgroundColor = "white";
-  b.style.backgroundColor = "white";
-  r.style.backgroundColor = "white";
-  q.style.backgroundColor = "white";
-  k.style.backgroundColor = "white";
+  p.className = className;
+  n.className = className;
+  b.className = className;
+  r.className = className;
+  q.className = className;
+  k.className = className;
+}
 
+function setBrainSelection(game, piece) {
+  let side = game.getTurn().side;
+  setBrainPieceClassName(side, "brainPieceNotSelected");
   if (piece) {
-    document.getElementById(piece + "-" + side).style.backgroundColor =
-      "lightblue";
+    document.getElementById(piece + "-" + side).className =
+      "brainPieceSelected";
   }
 
   if (side === "white") {
@@ -119,16 +177,23 @@ function createBrainUi(game, uiDiv) {
 
   let p = document.createElement("div");
   p.id = "p-" + side;
+  p.className = "brainPieceHidden";
+
   let n = document.createElement("div");
   n.id = "n-" + side;
+  n.className = "brainPieceHidden";
   let b = document.createElement("div");
   b.id = "b-" + side;
+  b.className = "brainPieceHidden";
   let r = document.createElement("div");
   r.id = "r-" + side;
+  r.className = "brainPieceHidden";
   let q = document.createElement("div");
   q.id = "q-" + side;
+  q.className = "brainPieceHidden";
   let k = document.createElement("div");
   k.id = "k-" + side;
+  k.className = "brainPieceHidden";
 
   p.innerText = "Bonde";
   n.innerText = "Springare";

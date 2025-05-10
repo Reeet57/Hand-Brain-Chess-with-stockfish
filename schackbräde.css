@@ -59,3 +59,23 @@ padding: 8px;
 font-size: 25px;
 text-align: center;
 }
+
+.brainPieceHidden {
+    display: none;
+}
+
+.brainPieceSelection{
+    background-color: rgb(255, 255, 255);
+}
+
+.brainPieceSelection:hover{
+    background-color: rgb(167, 195, 255);
+}
+
+.brainPieceSelected{
+    background-color:  rgb(117, 160, 254);
+}
+
+.brainPieceNotSelected{
+    background-color: rgb(255, 255, 255);
+}

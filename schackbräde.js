@@ -34,14 +34,20 @@ function newGameState() {
       updateBoardPosition(); // Uppdaterar brädets position
     },
 
-    updateGame: function () {
-      if (
+    isGameStarted: function () {
+      return (
         this.whiteBrainType &&
         this.whiteHandType &&
         this.blackBrainType &&
         this.blackHandType
-      ) {
+      );
+    },
+
+    updateGame: function () {
+      if (this.isGameStarted()) {
         updateBoardPosition();
+      } else {
+        updateGameUi(this);
       }
     },
 
@@ -181,6 +187,9 @@ function updateBoardPosition() {
   gameStatusDiv.innerText =
     getSideName(currentGame.chessLogic.turn()) + "s drag";
   let turn = currentGame.getTurn();
+
+  updateGameUi(currentGame);
+
   console.log("turn", turn);
   if (turn.type === "stockfish") {
     if (turn.player === "brain") {
