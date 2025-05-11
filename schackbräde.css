@@ -53,6 +53,7 @@ padding: 8px;
     left: -250px;
     top: 0px;
     background-color: rgb(117, 121, 255);
+
 }
 
 #game-status {
@@ -73,8 +74,9 @@ padding: 8px;
 }
 
 .titel {
-font-size: 25px;
+font-size:4vmin;
 text-align: center;
+
 }
 
 .brainPieceHidden {

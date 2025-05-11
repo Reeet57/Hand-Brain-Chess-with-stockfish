@@ -221,7 +221,10 @@ function updateBoardPosition() {
 }
 // Beräknar storleken på schackbrädet baserat på fönstrets storlek
 function getBoardSize() {
-  return Math.min(window.innerHeight, window.innerWidth) * 0.8;
+  let maxWidth = window.innerWidth * 0.45;
+  let maxHeight = window.innerHeight * 0.8;
+
+  return Math.min(maxWidth, maxHeight);
 }
 
 // Visar promoveringsmenyn vid en specifik ruta

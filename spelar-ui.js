@@ -6,11 +6,28 @@ const blackBrainDiv = document.getElementById("black-brain");
 const blackHandDiv = document.getElementById("black-hand");
 
 function resizePlayerUi(boardSize) {
-  let uiHeight = 125;
+  let uiWidth = boardSize / 2;
+  let uiHeight = uiWidth / 2;
+
+  let leftMargin = uiWidth * 0.05;
+
+  whiteBrainDiv.style.width = uiWidth + "px";
+  whiteHandDiv.style.width = uiWidth + "px";
+  blackBrainDiv.style.width = uiWidth + "px";
+  blackHandDiv.style.width = uiWidth + "px";
+
+  whiteBrainDiv.style.height = uiHeight + "px";
+  whiteHandDiv.style.height = uiHeight + "px";
+  blackBrainDiv.style.height = uiHeight + "px";
+  blackHandDiv.style.height = uiHeight + "px";
+
   whiteBrainDiv.style.top = boardSize - uiHeight + "px";
   whiteHandDiv.style.top = boardSize - uiHeight + "px";
-  whiteHandDiv.style.left = boardSize + "px";
-  blackHandDiv.style.left = boardSize + "px";
+  whiteHandDiv.style.left = boardSize + leftMargin + "px";
+  blackHandDiv.style.left = boardSize + leftMargin + "px";
+
+  whiteBrainDiv.style.left = -uiWidth - leftMargin + "px";
+  blackBrainDiv.style.left = -uiWidth - leftMargin + "px";
 }
 
 function updateGameUi(game) {
