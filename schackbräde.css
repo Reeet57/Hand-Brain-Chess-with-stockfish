@@ -17,6 +17,10 @@ padding: 8px;
     background-color: coral;
 }
 
+#info {
+    font-size: 20px;
+}
+
 #promo-cancel:hover{
     background-color: red;
 }
@@ -77,11 +81,11 @@ text-align: center;
 }
 
 .brainPieceContainer img{
-    width: 5vmin;
-    height: 5vmin;
+    width: 6vmin;
+    height: 6vmin;
 }
 
 .brainPieceContainer div{
-    width: 5vmin;
-    height: 5vmin;
+    width: 6vmin;
+    height: 6vmin;
 }

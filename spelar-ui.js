@@ -5,6 +5,8 @@ const whiteHandDiv = document.getElementById("white-hand");
 const blackBrainDiv = document.getElementById("black-brain");
 const blackHandDiv = document.getElementById("black-hand");
 
+const info = document.getElementById("info");
+
 function resizePlayerUi(boardSize) {
   let uiWidth = boardSize / 2;
   let uiHeight = uiWidth / 2;
@@ -29,6 +31,11 @@ function resizePlayerUi(boardSize) {
   whiteBrainDiv.style.left = -uiWidth - leftMargin + "px";
   blackBrainDiv.style.left = -uiWidth - leftMargin + "px";
 }
+function visaInfo() {
+  info.innerText = "nu är det dags att visa info";
+}
+
+info.addEventListener("click", visaInfo);
 
 function updateGameUi(game) {
   console.log("updateGameUi", game, game.getTurn());
