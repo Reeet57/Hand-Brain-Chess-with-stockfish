@@ -169,7 +169,7 @@ let config = {
 // Skapar schackbrädet med konfigurationen
 let board = Chessboard("board", config);
 
-// Uppdaterar brädets position och visar vems tur det är
+// Uppdaterar brädets position
 function updateBoardPosition() {
   board.position(currentGame.chessLogic.fen(), false);
 

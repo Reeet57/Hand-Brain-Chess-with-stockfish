@@ -109,7 +109,7 @@ function createPlayerUi(game, uiDiv) {
   let stockfishButton = document.createElement("button");
   let humanButton = document.createElement("button");
   stockfishButton.innerText = "Dator";
-  humanButton.innerText = "Spelare";
+  humanButton.innerText = "Människa";
 
   function onButtonClick(playerType, playerTypeText) {
     stockfishButton.style.display = "none";
@@ -141,7 +141,7 @@ function createPlayerUi(game, uiDiv) {
     onButtonClick("stockfish", "Dator");
   };
   humanButton.onclick = function () {
-    onButtonClick("human", "Spelare");
+    onButtonClick("human", "Människa");
   };
 
   uiDiv.appendChild(stockfishButton);
@@ -186,6 +186,22 @@ function setBrainSelection(game, piece) {
   game.updateGame();
 }
 
+function isMovable(game, piece) {
+  let movesForSelectedPiece = game.chessLogic
+    .moves({
+      piece: piece,
+      verbose: true,
+    })
+    .map(function (move) {
+      return move.lan;
+    });
+  if (movesForSelectedPiece.length === 0) {
+    return false;
+  } else {
+    return true;
+  }
+}
+
 function createBrainPieceUi(game, parentDiv, side, piece) {
   let p = document.createElement("div");
   p.id = piece + "-" + side;
@@ -200,7 +216,8 @@ function createBrainPieceUi(game, parentDiv, side, piece) {
     if (
       turn.side === side &&
       turn.player === "brain" &&
-      turn.type === "human"
+      turn.type === "human" &&
+      isMovable(game, piece)
     ) {
       setBrainSelection(game, piece);
     }
