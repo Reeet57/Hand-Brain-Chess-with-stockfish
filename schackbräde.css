@@ -66,6 +66,12 @@ padding: 8px;
 
 }
 
+#start {
+   position: absolute;
+   top: -30px;
+   left: 43%
+}
+
 .titel {
 font-size: 25px;
 text-align: center;
