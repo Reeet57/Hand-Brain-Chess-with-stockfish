@@ -183,9 +183,6 @@ function updateBoardPosition() {
     return;
   }
 
-  // Uppdaterar texten för vems tur det är
-  gameStatusDiv.innerText =
-    getSideName(currentGame.chessLogic.turn()) + "s drag";
   let turn = currentGame.getTurn();
 
   updateGameUi(currentGame);
@@ -295,6 +292,9 @@ resizeBoard();
 function playGame() {
   // Skapar ett nytt schackspel
   currentGame = newGameState();
+
+  //tar bort eventuell game over text
+  gameStatusDiv.innerText = "";
 
   createPlayerSelectionUi(currentGame);
 
