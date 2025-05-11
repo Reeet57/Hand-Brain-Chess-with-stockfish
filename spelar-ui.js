@@ -186,40 +186,16 @@ function setBrainSelection(game, piece) {
   game.updateGame();
 }
 
-function createBrainUi(game, uiDiv) {
-  let side = "white";
-  if (uiDiv === blackBrainDiv) {
-    side = "black";
-  }
-
+function createBrainPieceUi(game, parentDiv, side, piece) {
   let p = document.createElement("div");
-  p.id = "p-" + side;
+  p.id = piece + "-" + side;
   p.className = "brainPieceHidden";
 
-  let n = document.createElement("div");
-  n.id = "n-" + side;
-  n.className = "brainPieceHidden";
-  let b = document.createElement("div");
-  b.id = "b-" + side;
-  b.className = "brainPieceHidden";
-  let r = document.createElement("div");
-  r.id = "r-" + side;
-  r.className = "brainPieceHidden";
-  let q = document.createElement("div");
-  q.id = "q-" + side;
-  q.className = "brainPieceHidden";
-  let k = document.createElement("div");
-  k.id = "k-" + side;
-  k.className = "brainPieceHidden";
+  let pImg = document.createElement("img");
+  pImg.src = "img/chesspieces/wikipedia/w" + piece.toUpperCase() + ".png";
+  p.appendChild(pImg);
 
-  p.innerText = "Bonde";
-  n.innerText = "Springare";
-  b.innerText = "Löpare";
-  r.innerText = "Torn";
-  q.innerText = "Dam";
-  k.innerText = "Kung";
-
-  function selectPiece(piece) {
+  p.onclick = function () {
     let turn = game.getTurn();
     if (
       turn.side === side &&
@@ -228,35 +204,26 @@ function createBrainUi(game, uiDiv) {
     ) {
       setBrainSelection(game, piece);
     }
+  };
+  parentDiv.appendChild(p);
+}
+
+function createBrainUi(game, uiDiv) {
+  let side = "white";
+  if (uiDiv === blackBrainDiv) {
+    side = "black";
   }
+  console.log("createBrainUi", side);
 
-  p.onclick = function () {
-    selectPiece("p");
-  };
-  n.onclick = function () {
-    selectPiece("n");
-  };
+  let container = document.createElement("div");
 
-  b.onclick = function () {
-    selectPiece("b");
-  };
+  container.className = "brainPieceContainer";
+  uiDiv.appendChild(container);
 
-  r.onclick = function () {
-    selectPiece("r");
-  };
-
-  q.onclick = function () {
-    selectPiece("q");
-  };
-
-  k.onclick = function () {
-    selectPiece("k");
-  };
-
-  uiDiv.appendChild(p);
-  uiDiv.appendChild(n);
-  uiDiv.appendChild(b);
-  uiDiv.appendChild(r);
-  uiDiv.appendChild(q);
-  uiDiv.appendChild(k);
+  createBrainPieceUi(game, container, side, "p");
+  createBrainPieceUi(game, container, side, "n");
+  createBrainPieceUi(game, container, side, "b");
+  createBrainPieceUi(game, container, side, "r");
+  createBrainPieceUi(game, container, side, "q");
+  createBrainPieceUi(game, container, side, "k");
 }
