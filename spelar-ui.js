@@ -5,7 +5,35 @@ const whiteHandDiv = document.getElementById("white-hand");
 const blackBrainDiv = document.getElementById("black-brain");
 const blackHandDiv = document.getElementById("black-hand");
 
-const info = document.getElementById("info");
+const infoText = document.getElementById("info-text");
+const hideInfo = document.getElementById("hide-info");
+const showInfoButton = document.getElementById("show-info");
+showInfoButton.style.display = "none";
+
+function showInfo() {
+  // Visar information om spelet
+  infoText.style.display = "block";
+  infoText.textContent =
+    "Hand och hjärna är en schackvariant där två spelare samarbetar mot ett annat lag av två spelare. " +
+    "En spelare är hjärnan och bestämmer vilken pjäs som ska flyttas (t.ex. springare), " +
+    "medan den andra är handen och väljer själv vilket drag som görs med den pjäsen. " +
+    "både hjärnan och handen kan vara människa eller dator i detta program." +
+    " För att spela, välj först vilken typ av spelare som ska spelas av hjärnorna och händerna för både vit och svart.";
+  infoText.style.fontSize = "20px";
+}
+showInfo();
+
+hideInfo.addEventListener("click", function () {
+  infoText.style.display = "none";
+  hideInfo.style.display = "none";
+  showInfoButton.style.display = "block";
+});
+
+showInfoButton.addEventListener("click", function () {
+  infoText.style.display = "block";
+  showInfoButton.style.display = "none";
+  hideInfo.style.display = "block";
+});
 
 function resizePlayerUi(boardSize) {
   let uiWidth = boardSize / 2;
@@ -31,11 +59,6 @@ function resizePlayerUi(boardSize) {
   whiteBrainDiv.style.left = -uiWidth - leftMargin + "px";
   blackBrainDiv.style.left = -uiWidth - leftMargin + "px";
 }
-function visaInfo() {
-  info.innerText = "nu är det dags att visa info";
-}
-
-info.addEventListener("click", visaInfo);
 
 function updateGameUi(game) {
   console.log("updateGameUi", game, game.getTurn());

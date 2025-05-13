@@ -26,8 +26,8 @@ function getBestMove(fenPosition, limitedMoves, onBestMove) {
 
   if (limitedMoves && limitedMoves.length > 0) {
     // Om vi ska begränsa oss till vissa drag, skicka dem till Stockfish för att begränsa sökningen
-    stockfish.postMessage("go depth 15 searchmoves " + limitedMoves.join(" "));
+    stockfish.postMessage("go depth 10 searchmoves " + limitedMoves.join(" "));
   } else {
-    stockfish.postMessage("go depth 15");
+    stockfish.postMessage("go depth 10");
   }
 }
