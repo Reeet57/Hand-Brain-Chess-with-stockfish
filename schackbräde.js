@@ -2,7 +2,7 @@
 /*********************************************************************
  *Ett program där man kan spela hand och hjärna schackvarianten
  *med en maxdator som hjärna
- *27/2-2025 version 0.2
+ *15/5-2025 version 1.0
  *gjort av Walter Wingh
  **********************************************************************/
 
