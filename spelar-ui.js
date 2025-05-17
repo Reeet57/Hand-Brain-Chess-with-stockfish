@@ -6,13 +6,14 @@ const blackBrainDiv = document.getElementById("black-brain");
 const blackHandDiv = document.getElementById("black-hand");
 
 const infoText = document.getElementById("info-text");
-const hideInfo = document.getElementById("hide-info");
+const hideInfoButton = document.getElementById("hide-info");
 const showInfoButton = document.getElementById("show-info");
-showInfoButton.style.display = "none";
 
 function showInfo() {
   // Visar information om spelet
   infoText.style.display = "block";
+  showInfoButton.style.display = "none";
+  hideInfoButton.style.display = "block";
   infoText.textContent =
     "Hand och hjärna är en schackvariant där två spelare samarbetar mot ett annat lag av två spelare. " +
     "En spelare är hjärnan och bestämmer vilken pjäs som ska flyttas (t.ex. springare), " +
@@ -21,19 +22,17 @@ function showInfo() {
     " För att spela, välj först vilken typ av spelare som ska spelas av hjärnorna och händerna för både vit och svart.";
   infoText.style.fontSize = "20px";
 }
-showInfo();
 
-hideInfo.addEventListener("click", function () {
+hideInfoButton.addEventListener("click", function () {
   infoText.style.display = "none";
-  hideInfo.style.display = "none";
+  hideInfoButton.style.display = "none";
   showInfoButton.style.display = "block";
 });
 
-showInfoButton.addEventListener("click", function () {
-  infoText.style.display = "block";
-  showInfoButton.style.display = "none";
-  hideInfo.style.display = "block";
-});
+showInfoButton.addEventListener("click", showInfo);
+
+// visa hjälptexten när sidan laddas
+showInfo();
 
 function resizePlayerUi(boardSize) {
   let uiWidth = boardSize / 2;
