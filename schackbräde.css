@@ -45,8 +45,19 @@ padding: 8px;
 
 #start {
    position: absolute;
-   top: -30px;
-   left: 43%
+   top: -5vmin;
+   left: 5%;
+   font-size: 2.5vmin;
+   padding: 0.2vmin 3vmin 0.2vmin 3vmin;
+
+}
+#show-info {
+   position: absolute;
+   top: -5vmin;
+   right: 5%;
+   font-size: 2.5vmin;
+   padding: 0.2vmin 3vmin 0.2vmin 3vmin;
+
 }
 
 .titel {
@@ -102,4 +113,25 @@ text-align: center;
 .brainPieceContainer div{
     width: 6vmin;
     height: 6vmin;
+}
+
+#info-text {
+    font-size: 3.5vmin;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1vmin solid black;
+    text-align: center;
+    padding: 4vmin;
+    position: absolute;
+    top: 5vmin;
+    left: 5vmin;
+    bottom: 5vmin;
+    right: 5vmin;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#hide-info {
+   font-size: 2.5vmin;
 }
