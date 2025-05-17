@@ -30,6 +30,7 @@ padding: 8px;
     border: 2px solid black;
     left: 0;
     top: 0;
+    border-radius: 2vmin;
 }
 
 #game-status {
@@ -63,6 +64,7 @@ padding: 8px;
 .titel {
 font-size:4vmin;
 text-align: center;
+padding-top: 1vmin;
 }
 
 .buttonContainer {
@@ -117,7 +119,7 @@ text-align: center;
 
 #info-text {
     font-size: 3.5vmin;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.95);
     border: 1vmin solid black;
     text-align: center;
     padding: 4vmin;

@@ -45,62 +45,53 @@ function resizePlayerUi(boardSize) {
 function updateGameUi(game) {
   console.log("updateGameUi", game, game.getTurn());
   // Uppdaterar användargränssnittet för spelet
+  let waitingOpacity = 0.2;
+  let brainSelectedOpacity = 0.7;
+
+  blackHandDiv.style.opacity = waitingOpacity;
+  blackBrainDiv.style.opacity = waitingOpacity;
+  whiteBrainDiv.style.opacity = waitingOpacity;
+  whiteHandDiv.style.opacity = waitingOpacity;
+  blackHandDiv.style.display = "block";
+  blackBrainDiv.style.display = "block";
+  whiteBrainDiv.style.display = "block";
+  whiteHandDiv.style.display = "block";
 
   if (!game.whiteBrainType) {
-    blackHandDiv.style.display = "none";
-    blackBrainDiv.style.display = "none";
-    whiteBrainDiv.style.display = "block";
-    whiteHandDiv.style.display = "none";
+    whiteBrainDiv.style.opacity = 1;
   } else if (!game.whiteHandType) {
-    blackHandDiv.style.display = "none";
-    blackBrainDiv.style.display = "none";
-    whiteBrainDiv.style.display = "block";
-    whiteHandDiv.style.display = "block";
+    whiteHandDiv.style.opacity = 1;
   } else if (!game.blackBrainType) {
-    blackHandDiv.style.display = "none";
-    blackBrainDiv.style.display = "block";
-    whiteBrainDiv.style.display = "block";
-    whiteHandDiv.style.display = "block";
+    blackBrainDiv.style.opacity = 1;
   } else if (!game.blackHandType) {
-    blackHandDiv.style.display = "block";
-    blackBrainDiv.style.display = "block";
-    whiteBrainDiv.style.display = "block";
-    whiteHandDiv.style.display = "block";
+    blackHandDiv.style.opacity = 1;
   } else {
     let turn = game.getTurn();
-    if (turn.turn === "black-brain") {
-      blackHandDiv.style.display = "none";
-      blackBrainDiv.style.display = "block";
+
+    if (game.blackBrainType === "only-hand") {
+      blackBrainDiv.style.display = "none";
+    }
+
+    if (game.whiteBrainType === "only-hand") {
       whiteBrainDiv.style.display = "none";
-      whiteHandDiv.style.display = "none";
+    }
+
+    if (turn.turn === "black-brain") {
+      blackBrainDiv.style.opacity = 1;
       setBrainPieceClassName("black", "brainPieceSelection");
     }
     if (turn.turn === "white-brain") {
-      blackHandDiv.style.display = "none";
-      blackBrainDiv.style.display = "none";
-      whiteBrainDiv.style.display = "block";
-      whiteHandDiv.style.display = "none";
+      whiteBrainDiv.style.opacity = 1;
       setBrainPieceClassName("white", "brainPieceSelection");
     }
     if (turn.turn === "black-hand") {
-      blackHandDiv.style.display = "block";
-      if (game.blackBrainType === "only-hand") {
-        blackBrainDiv.style.display = "none";
-      } else {
-        blackBrainDiv.style.display = "block";
-      }
-      whiteBrainDiv.style.display = "none";
-      whiteHandDiv.style.display = "none";
+      blackHandDiv.style.opacity = 1;
+
+      blackBrainDiv.style.opacity = brainSelectedOpacity;
     }
     if (turn.turn === "white-hand") {
-      blackHandDiv.style.display = "none";
-      blackBrainDiv.style.display = "none";
-      if (game.whiteBrainType === "only-hand") {
-        whiteBrainDiv.style.display = "none";
-      } else {
-        whiteBrainDiv.style.display = "block";
-      }
-      whiteHandDiv.style.display = "block";
+      whiteHandDiv.style.opacity = 1;
+      whiteBrainDiv.style.opacity = brainSelectedOpacity;
     }
   }
 }
