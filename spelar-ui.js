@@ -137,7 +137,7 @@ function createPlayerUi(game, uiDiv) {
 
   stockfishButton.innerText = "Dator";
   humanButton.innerText = "Människa";
-  onlyHandButton.innerText = "Endast hand";
+  onlyHandButton.innerText = "Ingen hjärna (endast hand)";
 
   function onButtonClick(playerType, playerTypeText) {
     stockfishButton.style.display = "none";
