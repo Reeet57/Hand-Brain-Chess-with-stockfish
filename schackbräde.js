@@ -62,6 +62,10 @@ function newGameState() {
           player = "hand";
           type = this.blackHandType;
           selectedPiece = this.blackBrainPiece;
+        } else if (this.blackBrainType === "only-hand") {
+          player = "hand";
+          type = this.blackHandType;
+          selectedPiece = "any";
         } else {
           player = "brain";
           type = this.blackBrainType;
@@ -72,6 +76,10 @@ function newGameState() {
           player = "hand";
           type = this.whiteHandType;
           selectedPiece = this.whiteBrainPiece;
+        } else if (this.whiteBrainType === "only-hand") {
+          player = "hand";
+          type = this.whiteHandType;
+          selectedPiece = "any";
         } else {
           player = "brain";
           type = this.whiteBrainType;
@@ -135,7 +143,7 @@ let config = {
 
     let piece = sideAndPiece[1].toLowerCase();
 
-    if (piece !== turn.selectedPiece) {
+    if (turn.selectedPiece !== "any" && piece !== turn.selectedPiece) {
       // man får bara flytta den valda pjäsen
       return "snapback";
     }
@@ -200,14 +208,14 @@ function updateBoardPosition() {
     }
     if (turn.player === "hand") {
       // Om det är handens tur, hämta giltiga drag för handen
-      let movesForSelectedPiece = currentGame.chessLogic
-        .moves({
-          piece: turn.selectedPiece,
-          verbose: true,
-        })
-        .map(function (move) {
-          return move.lan;
-        });
+      let movesForSelectedPiece;
+      if (turn.selectedPiece !== "any") {
+        movesForSelectedPiece = currentGame.chessLogic
+          .moves({ piece: turn.selectedPiece, verbose: true })
+          .map(function (move) {
+            return move.lan;
+          });
+      }
 
       getBestMove(
         currentGame.chessLogic.fen(),

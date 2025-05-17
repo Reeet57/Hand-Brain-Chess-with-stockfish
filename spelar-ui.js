@@ -101,14 +101,22 @@ function updateGameUi(game) {
     }
     if (turn.turn === "black-hand") {
       blackHandDiv.style.display = "block";
-      blackBrainDiv.style.display = "block";
+      if (game.blackBrainType === "only-hand") {
+        blackBrainDiv.style.display = "none";
+      } else {
+        blackBrainDiv.style.display = "block";
+      }
       whiteBrainDiv.style.display = "none";
       whiteHandDiv.style.display = "none";
     }
     if (turn.turn === "white-hand") {
       blackHandDiv.style.display = "none";
       blackBrainDiv.style.display = "none";
-      whiteBrainDiv.style.display = "block";
+      if (game.whiteBrainType === "only-hand") {
+        whiteBrainDiv.style.display = "none";
+      } else {
+        whiteBrainDiv.style.display = "block";
+      }
       whiteHandDiv.style.display = "block";
     }
   }
@@ -137,12 +145,16 @@ function createPlayerUi(game, uiDiv) {
 
   let stockfishButton = document.createElement("button");
   let humanButton = document.createElement("button");
+  let onlyHandButton = document.createElement("button");
+
   stockfishButton.innerText = "Dator";
   humanButton.innerText = "Människa";
+  onlyHandButton.innerText = "Endast hand";
 
   function onButtonClick(playerType, playerTypeText) {
     stockfishButton.style.display = "none";
     humanButton.style.display = "none";
+    onlyHandButton.style.display = "none";
     let playerTypeDiv = document.createElement("div");
     playerTypeDiv.innerText = playerTypeText;
     titelDiv.appendChild(playerTypeDiv);
@@ -172,9 +184,16 @@ function createPlayerUi(game, uiDiv) {
   humanButton.onclick = function () {
     onButtonClick("human", "Människa");
   };
+  onlyHandButton.onclick = function () {
+    onButtonClick("only-hand", "Endast hand");
+  };
 
   uiDiv.appendChild(stockfishButton);
   uiDiv.appendChild(humanButton);
+
+  if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
+    uiDiv.appendChild(onlyHandButton);
+  }
 }
 function createPlayerSelectionUi(game) {
   createPlayerUi(game, whiteBrainDiv);
