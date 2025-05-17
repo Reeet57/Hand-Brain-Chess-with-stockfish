@@ -20,7 +20,7 @@ function showInfo() {
     "medan den andra är handen och väljer själv vilket drag som görs med den pjäsen. " +
     "både hjärnan och handen kan vara människa eller dator i detta program." +
     " För att spela, välj först vilken typ av spelare som ska spelas av hjärnorna och händerna för både vit och svart.";
-  infoText.style.fontSize = "20px";
+  infoText.style.fontSize = "3.5vmin";
 }
 
 hideInfoButton.addEventListener("click", function () {
@@ -188,12 +188,17 @@ function createPlayerUi(game, uiDiv) {
     onButtonClick("only-hand", "Endast hand");
   };
 
-  uiDiv.appendChild(stockfishButton);
-  uiDiv.appendChild(humanButton);
+  let buttonContainer = document.createElement("div");
+  buttonContainer.className = "buttonContainer";
+
+  buttonContainer.appendChild(stockfishButton);
+  buttonContainer.appendChild(humanButton);
 
   if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
-    uiDiv.appendChild(onlyHandButton);
+    buttonContainer.appendChild(onlyHandButton);
   }
+
+  uiDiv.appendChild(buttonContainer);
 }
 function createPlayerSelectionUi(game) {
   createPlayerUi(game, whiteBrainDiv);
