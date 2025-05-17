@@ -254,7 +254,8 @@ function createBrainPieceUi(game, parentDiv, side, piece) {
   p.className = "brainPieceHidden";
 
   let pImg = document.createElement("img");
-  pImg.src = "img/chesspieces/wikipedia/w" + piece.toUpperCase() + ".png";
+  pImg.src =
+    "img/chesspieces/wikipedia/" + side[0] + piece.toUpperCase() + ".png";
   p.appendChild(pImg);
 
   p.onclick = function () {
