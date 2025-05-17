@@ -67,13 +67,21 @@ function updateGameUi(game) {
     blackHandDiv.style.opacity = 1;
   } else {
     let turn = game.getTurn();
-
+    let thinkingWhite = document.getElementById("thinking-white");
+    let thinkingBlack = document.getElementById("thinking-black");
     if (game.blackBrainType === "only-hand") {
       blackBrainDiv.style.display = "none";
     }
 
     if (game.whiteBrainType === "only-hand") {
       whiteBrainDiv.style.display = "none";
+    }
+
+    if (turn.side === "white") {
+      setBrainPieceClassName("black", "brainPieceHidden");
+    }
+    if (turn.side === "black") {
+      setBrainPieceClassName("white", "brainPieceHidden");
     }
 
     if (turn.turn === "black-brain") {
@@ -84,14 +92,20 @@ function updateGameUi(game) {
       whiteBrainDiv.style.opacity = 1;
       setBrainPieceClassName("white", "brainPieceSelection");
     }
+
     if (turn.turn === "black-hand") {
       blackHandDiv.style.opacity = 1;
-
       blackBrainDiv.style.opacity = brainSelectedOpacity;
+      thinkingBlack.style.display = "block";
+    } else {
+      thinkingBlack.style.display = "none";
     }
     if (turn.turn === "white-hand") {
       whiteHandDiv.style.opacity = 1;
       whiteBrainDiv.style.opacity = brainSelectedOpacity;
+      thinkingWhite.style.display = "block";
+    } else {
+      thinkingWhite.style.display = "none";
     }
   }
 }
@@ -132,9 +146,6 @@ function createPlayerUi(game, uiDiv) {
     let playerTypeDiv = document.createElement("div");
     playerTypeDiv.innerText = playerTypeText;
     titelDiv.appendChild(playerTypeDiv);
-    if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
-      createBrainUi(game, uiDiv);
-    }
 
     if (uiDiv === whiteBrainDiv) {
       game.whiteBrainType = playerType;
@@ -147,6 +158,14 @@ function createPlayerUi(game, uiDiv) {
     }
     if (uiDiv === blackHandDiv) {
       game.blackHandType = playerType;
+    }
+
+    if (uiDiv === whiteBrainDiv || uiDiv === blackBrainDiv) {
+      createBrainUi(game, uiDiv);
+    }
+
+    if (uiDiv === whiteHandDiv || uiDiv === blackHandDiv) {
+      createHandUi(game, uiDiv);
     }
 
     game.updateGame();
@@ -251,13 +270,26 @@ function createBrainPieceUi(game, parentDiv, side, piece) {
   };
   parentDiv.appendChild(p);
 }
+function createHandUi(game, uiDiv) {
+  let side = "white";
+  if (uiDiv === blackHandDiv) {
+    side = "black";
+  }
 
+  let thinkingGif = document.createElement("img");
+  thinkingGif.id = "thinking-" + side;
+  thinkingGif.src = "img/thinking.gif";
+  thinkingGif.className = "thinkingGif";
+  //visas vid ens tur
+  thinkingGif.style.display = "none";
+
+  uiDiv.appendChild(thinkingGif);
+}
 function createBrainUi(game, uiDiv) {
   let side = "white";
   if (uiDiv === blackBrainDiv) {
     side = "black";
   }
-  console.log("createBrainUi", side);
 
   let container = document.createElement("div");
 

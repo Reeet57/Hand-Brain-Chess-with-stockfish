@@ -107,6 +107,14 @@ padding-top: 1vmin;
     background-color: rgb(255, 255, 255);
 }
 
+.brainPieceSelection img{
+    animation:Pulsate 1s linear infinite;
+}
+@keyframes Pulsate {
+  from { opacity: 0.9; }
+  50% { opacity: 0.4; }
+  to { opacity: 0.9; }
+}
 .brainPieceContainer img{
     width: 6vmin;
     height: 6vmin;
@@ -115,6 +123,15 @@ padding-top: 1vmin;
 .brainPieceContainer div{
     width: 6vmin;
     height: 6vmin;
+}
+
+.thinkingGif {
+    position: absolute;
+    top: 72.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8vmin;
+    height: 8vmin;
 }
 
 #info-text {
