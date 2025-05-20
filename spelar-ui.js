@@ -9,6 +9,9 @@ const infoText = document.getElementById("info-text");
 const hideInfoButton = document.getElementById("hide-info");
 const showInfoButton = document.getElementById("show-info");
 
+const gameLogDiv = document.getElementById("game-log");
+const gameLogListDiv = document.getElementById("list");
+
 hideInfoButton.addEventListener("click", function () {
   infoText.style.display = "none";
 });
@@ -22,6 +25,7 @@ function resizePlayerUi(boardSize) {
   let uiHeight = uiWidth / 2;
 
   let leftMargin = uiWidth * 0.05;
+  let topMargin = uiHeight * 0.05;
 
   whiteBrainDiv.style.width = uiWidth + "px";
   whiteHandDiv.style.width = uiWidth + "px";
@@ -40,6 +44,11 @@ function resizePlayerUi(boardSize) {
 
   whiteBrainDiv.style.left = -uiWidth - leftMargin + "px";
   blackBrainDiv.style.left = -uiWidth - leftMargin + "px";
+
+  gameLogDiv.style.width = uiWidth + "px";
+  gameLogDiv.style.height = (boardSize - uiHeight - uiHeight - topMargin - topMargin) + "px";
+  gameLogDiv.style.top = uiHeight + topMargin + "px";
+  gameLogDiv.style.left = boardSize + leftMargin + "px";
 }
 
 function updateGameUi(game) {
@@ -193,6 +202,12 @@ function createPlayerUi(game, uiDiv) {
 
   uiDiv.appendChild(buttonContainer);
 }
+
+function createUi(game) {
+createPlayerSelectionUi(game);
+gameLogListDiv.innerHTML = "";
+}
+
 function createPlayerSelectionUi(game) {
   createPlayerUi(game, whiteBrainDiv);
   createPlayerUi(game, whiteHandDiv);
@@ -303,4 +318,48 @@ function createBrainUi(game, uiDiv) {
   createBrainPieceUi(game, container, side, "r");
   createBrainPieceUi(game, container, side, "q");
   createBrainPieceUi(game, container, side, "k");
+}
+
+function addGameLogEntry (game) {
+let history = game.chessLogic.history({ verbose: true })
+let lastMove = history[history.length - 1];
+let moveNumber = history.length + 1;
+  if (history.length %2 === 0) {
+let black = document.getElementById("move-" + moveNumber);
+  black.innerText = lastMove.from + " " + lastMove.to;
+  black.className = "black";
+  black.onclick = function () {
+    game.board.position(lastMove.after);
+  };
+    return
+  }
+
+  let rowNumber = Math.floor(history.length / 2) + 1;
+
+  let entry = document.createElement("div");
+  let moveNumberDiv = document.createElement("div");
+  let  white = document.createElement("div");
+  let black = document.createElement("div");
+  black.id = "move-" + (moveNumber + 1);
+
+  entry.className = "entry";
+  white.className = "white";
+  moveNumberDiv.className = "rowNumber";
+
+moveNumberDiv.innerText = rowNumber + ".";
+  white.innerText = lastMove.from + " " + lastMove.to;
+
+  white.onclick = function () {
+   game.board.position(lastMove.after);
+  };
+
+  
+
+
+  gameLogListDiv.appendChild(entry);
+  entry.appendChild(moveNumberDiv);
+  entry.appendChild(white);
+  entry.appendChild(black);
+
+ //gameLogDiv.scrollTop = gameLogDiv.scrollHeight;
 }

@@ -18,8 +18,9 @@ const promoBishopDiv = document.getElementById("promo-bishop");
 const promoKnightDiv = document.getElementById("promo-knight");
 const promoCancelDiv = document.getElementById("promo-cancel");
 
-function newGameState() {
+function newGameState(board) {
   return {
+    board: board,
     chessLogic: new Chess(), // Skapar en ny instans av schacklogiken
     whiteBrainType: undefined,
     whiteHandType: undefined,
@@ -27,11 +28,13 @@ function newGameState() {
     blackHandType: undefined,
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
+    
 
     makeHandMove: function (move) {
       setBrainSelection(this, undefined); // Avmarkerar den valda pjäsen
       this.chessLogic.move(move); // Gör draget i schacklogiken
       updateBoardPosition(); // Uppdaterar brädets position
+      addGameLogEntry(this)
     },
 
     isGameStarted: function () {
@@ -96,7 +99,7 @@ function newGameState() {
   };
 }
 
-let currentGame = newGameState();
+let currentGame = newGameState(undefined);
 
 // Mappning av kolumnbokstäver till radnummer
 let rankToRowNumber = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8 };
@@ -125,6 +128,19 @@ function getSideName(side) {
 let config = {
   position: "start", // Startposition för schackbrädet
   draggable: true, // Gör pjäserna dragbara med musen
+
+  onDragStart: function (source, piece, position, orientation) {
+    console.log("dragstart", source, piece, position, orientation);
+    let turn = currentGame.getTurn();
+    if (turn.player === "brain") {
+      return false; // Förhindra dragning om det är hjärnans tur
+    }
+    if (!currentGame.chessLogic.fen().startsWith(currentGame.board.fen())) {
+      console.log(currentGame.board.fen(), currentGame.chessLogic.fen());
+      console.log("brädet är ej i rätt position");
+     return false; // Förhindra dragning om brädet inte är i rätt position
+    }
+  },
 
   onDrop: function (source, target, sideAndPiece, newPosition, oldPosition) {
     let turn = currentGame.getTurn();
@@ -176,11 +192,11 @@ let config = {
 };
 
 // Skapar schackbrädet med konfigurationen
-let board = Chessboard("board", config);
+currentGame.board = Chessboard("board", config);
 
 // Uppdaterar brädets position
 function updateBoardPosition() {
-  board.position(currentGame.chessLogic.fen(), false);
+  currentGame.board.position(currentGame.chessLogic.fen(), false);
 
   if (currentGame.chessLogic.isGameOver()) {
     if (currentGame.chessLogic.isDraw()) {
@@ -201,8 +217,6 @@ function updateBoardPosition() {
     if (turn.player === "brain") {
       // Beräknar bästa draget med hjälp av Stockfish
       getBestMove(currentGame.chessLogic.fen(), undefined, function (bestMove) {
-        //currentGame.chessLogic.move(bestMove);
-        //updateBoardPosition();
         let piece = currentGame.chessLogic.get(bestMove.from).type;
         setBrainSelection(currentGame, piece);
       });
@@ -290,7 +304,7 @@ function resizeBoard() {
   boarddiv.style.width = boardSize + "px";
   boarddiv.style.marginLeft = (window.innerWidth - boardSize) / 2 + "px";
   boarddiv.style.marginTop = (window.innerHeight - boardSize) / 2 + "px";
-  board.resize();
+  currentGame.board.resize();
 
   // Justerar storleken på promoveringsmenyn
   let squareSize = boardSize / 8;
@@ -305,14 +319,14 @@ resizeBoard();
 // Startar ett nytt spel
 function playGame() {
   // Skapar ett nytt schackspel
-  currentGame = newGameState();
+  currentGame = newGameState(currentGame.board);
 
   //tar bort eventuell game over text
   gameStatusDiv.innerText = "";
 
-  createPlayerSelectionUi(currentGame);
+  createUi(currentGame);
 
-  board.start(true); // Återställer brädet till startpositionen
+  currentGame.board.start(true); // Återställer brädet till startpositionen
   updateBoardPosition(); // Uppdaterar brädets position
 }
 document.getElementById("start").addEventListener("click", playGame);

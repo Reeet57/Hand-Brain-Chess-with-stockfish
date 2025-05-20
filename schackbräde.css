@@ -135,6 +135,77 @@ padding-top: 1vmin;
     height: 8vmin;
 }
 
+#game-log {
+    position: absolute;
+    border: 0.2vmin solid black;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5vmin;
+    border-radius: 1vmin;
+
+}
+
+.entry {
+    display: flex;
+    flex-direction: row;
+    font-size: 1.8vmin;
+    padding: 0.5vmin;
+    margin: 0.5vmin;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 1vmin;
+    justify-content: start;
+
+}
+
+.rowNumber {
+    width: 2vmin;
+    text-align: right;
+}
+
+.entry > div {
+    padding: 0.5vmin;
+    border-radius: 1vmin;
+}
+
+#list {
+  overflow-y: scroll;
+  flex-grow: 1;
+}
+
+ #buttons {
+  display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-grow: 0;
+    padding: 0.5vmin;
+ }
+
+#buttons > button {
+    font-size: 1vmin;
+}
+
+.black, .white {
+    width: 6vmin;
+    margin-left: 1vmin;
+    text-align: center;
+    cursor: pointer;
+}
+
+.black {
+    background-color: rgb(119, 119, 119);
+}
+.white {
+    background-color: rgb(228, 228, 228);  
+}
+
+.black:hover {
+    background-color: rgb(94, 94, 94);
+    
+}
+.white:hover {
+    background-color: rgb(173, 173, 173);  
+}
+
 #info-text {
     font-size: 3.5vmin;
     background-color: rgba(255, 255, 255, 0.95);
