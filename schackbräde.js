@@ -101,14 +101,14 @@ let currentGame = newGameState();
 // Mappning av kolumnbokstäver till radnummer
 let rankToRowNumber = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8 };
 
-// Konverterar en ruta (t.ex. "e8") till radnummer så att e blir 5
-function squareToRowNumber(square) {
+// Konverterar en ruta (t.ex. "e8") till kolumn så att e blir 5
+function squareToColNumber(square) {
   let rank = square[0];
   return rankToRowNumber[rank];
 }
 
-// Konverterar en ruta (t.ex. "e8") till kolumnnummer
-function squareToColNumber(square) {
+// Konverterar en ruta (t.ex. "e8") till radnummer
+function squareToRowNumber(square) {
   let file = square[1];
   return parseInt(file, 10);
 }
@@ -150,6 +150,7 @@ let config = {
 
     // Hantera promovering om draget är en promotion
     if (validMoves[0].isPromotion()) {
+      console.log(target);
       showPromoAtSquare(
         squareToRowNumber(target),
         squareToColNumber(target),
@@ -239,6 +240,8 @@ function getBoardSize() {
 function showPromoAtSquare(row, column, onComplete) {
   let left = ((column - 1) / 8) * getBoardSize();
   let top = ((8 - row) / 8) * getBoardSize();
+
+  console.log({left, top, row, column});
 
   promoDiv.style.left = left + "px";
   promoDiv.style.top = top + "px";

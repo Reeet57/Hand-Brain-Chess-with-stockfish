@@ -112,9 +112,9 @@ padding-top: 1vmin;
     animation:Pulsate 1s linear infinite;
 }
 @keyframes Pulsate {
-  from { opacity: 0.9; }
-  50% { opacity: 0.4; }
-  to { opacity: 0.9; }
+  from { opacity: 0.95; }
+  50% { opacity: 0.5; }
+  to { opacity: 0.95; }
 }
 .brainPieceContainer img{
     width: 6vmin;
@@ -153,5 +153,5 @@ padding-top: 1vmin;
 }
 
 #hide-info {
-   font-size: 2.5vmin;
+   font-size: 4vmin;
 }
