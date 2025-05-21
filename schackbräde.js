@@ -2,7 +2,7 @@
 /*********************************************************************
  *Ett program där man kan spela hand och hjärna schackvarianten
  *med en maxdator som hjärna
- *15/5-2025 version 1.0
+ *21/5-2025 version 1.1
  *gjort av Walter Wingh
  **********************************************************************/
 
@@ -29,13 +29,12 @@ function newGameState(board) {
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
     viewingHistoricMoveNumber: undefined,
-    
 
     makeHandMove: function (move) {
       setBrainSelection(this, undefined); // Avmarkerar den valda pjäsen
       this.chessLogic.move(move); // Gör draget i schacklogiken
       updateBoardPosition(); // Uppdaterar brädets position
-      addGameLogEntry(this)
+      addGameLogEntry(this);
     },
 
     isGameStarted: function () {
@@ -137,7 +136,7 @@ let config = {
     }
     if (!currentGame.chessLogic.fen().startsWith(currentGame.board.fen())) {
       console.log("brädet är ej i rätt position");
-     return false; // Förhindra dragning om brädet inte är i rätt position
+      return false; // Förhindra dragning om brädet inte är i rätt position
     }
   },
 
@@ -250,7 +249,6 @@ function getBoardSize() {
 function showPromoAtSquare(row, column, onComplete) {
   let left = ((column - 1) / 8) * getBoardSize();
   let top = ((8 - row) / 8) * getBoardSize();
-
 
   promoDiv.style.left = left + "px";
   promoDiv.style.top = top + "px";

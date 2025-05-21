@@ -46,7 +46,8 @@ function resizePlayerUi(boardSize) {
   blackBrainDiv.style.left = -uiWidth - leftMargin + "px";
 
   gameLogDiv.style.width = uiWidth + "px";
-  gameLogDiv.style.height = (boardSize - uiHeight - uiHeight - topMargin - topMargin) + "px";
+  gameLogDiv.style.height =
+    boardSize - uiHeight - uiHeight - topMargin - topMargin + "px";
   gameLogDiv.style.top = uiHeight + topMargin + "px";
   gameLogDiv.style.left = boardSize + leftMargin + "px";
 }
@@ -207,10 +208,9 @@ function createUi(game) {
   gameLogListDiv.innerHTML = "";
 
   function showPrevMove() {
-     let currMoveNumber = game.viewingHistoricMoveNumber;
+    let currMoveNumber = game.viewingHistoricMoveNumber;
     if (currMoveNumber === undefined) {
       currMoveNumber = game.chessLogic.history().length;
-      
     }
 
     let prevMoveNumber = currMoveNumber - 1;
@@ -221,13 +221,13 @@ function createUi(game) {
   }
 
   function showNextMove() {
-    if ( game.viewingHistoricMoveNumber === undefined) {
-      return
+    if (game.viewingHistoricMoveNumber === undefined) {
+      return;
     }
-    
+
     let nextMoveNumber = game.viewingHistoricMoveNumber + 1;
 
-    if (nextMoveNumber <= game.chessLogic.history().length ) {
+    if (nextMoveNumber <= game.chessLogic.history().length) {
       viewHistoricMove(game, nextMoveNumber);
     }
   }
@@ -236,10 +236,10 @@ function createUi(game) {
     if (event.key === "ArrowLeft") {
       showPrevMove();
     } else if (event.key === "ArrowRight") {
-     showNextMove();
+      showNextMove();
     }
-  }
-  
+  };
+
   document.getElementById("prev").onclick = showPrevMove;
   document.getElementById("next").onclick = showNextMove;
 }
@@ -357,7 +357,7 @@ function createBrainUi(game, uiDiv) {
 }
 
 function viewHistoricMove(game, moveNumber) {
-  let history = game.chessLogic.history({ verbose: true })
+  let history = game.chessLogic.history({ verbose: true });
   let historicMove = history[moveNumber - 1];
 
   clearMoveHighlight(game);
@@ -372,42 +372,39 @@ function viewHistoricMove(game, moveNumber) {
 
   game.viewingHistoricMoveNumber = moveNumber;
   game.board.position(historicMove.after);
-
 }
 
 function clearMoveHighlight(game) {
-
-for (let i = 0; i < game.chessLogic.history().length; i++) {
+  for (let i = 0; i < game.chessLogic.history().length; i++) {
     let move = document.getElementById("move-" + (i + 1));
     if (move) {
       move.style.fontWeight = "normal";
     }
   }
-
 }
 
-function addGameLogEntry (game) {
-let history = game.chessLogic.history({ verbose: true })
-let lastMove = history[history.length - 1];
-let moveNumber = history.length;
- clearMoveHighlight(game);
+function addGameLogEntry(game) {
+  let history = game.chessLogic.history({ verbose: true });
+  let lastMove = history[history.length - 1];
+  let moveNumber = history.length;
+  clearMoveHighlight(game);
 
-  if (history.length %2 === 0) {
-let black = document.getElementById("move-" + moveNumber);
-  black.innerText = lastMove.from + " " + lastMove.to;
-  black.className = "black";
-  black.onclick = function () {
-    viewHistoricMove(game, moveNumber);
-  };
- 
-    return
+  if (history.length % 2 === 0) {
+    let black = document.getElementById("move-" + moveNumber);
+    black.innerText = lastMove.from + " " + lastMove.to;
+    black.className = "black";
+    black.onclick = function () {
+      viewHistoricMove(game, moveNumber);
+    };
+
+    return;
   }
 
   let rowNumber = Math.floor(history.length / 2) + 1;
 
   let entry = document.createElement("div");
   let moveNumberDiv = document.createElement("div");
-  let  white = document.createElement("div");
+  let white = document.createElement("div");
   let black = document.createElement("div");
   white.id = "move-" + moveNumber;
   black.id = "move-" + (moveNumber + 1);
@@ -416,20 +413,17 @@ let black = document.getElementById("move-" + moveNumber);
   white.className = "white";
   moveNumberDiv.className = "rowNumber";
 
-moveNumberDiv.innerText = rowNumber + ".";
+  moveNumberDiv.innerText = rowNumber + ".";
   white.innerText = lastMove.from + " " + lastMove.to;
 
   white.onclick = function () {
-   viewHistoricMove(game, moveNumber);
+    viewHistoricMove(game, moveNumber);
   };
-
-  
-
 
   gameLogListDiv.appendChild(entry);
   entry.appendChild(moveNumberDiv);
   entry.appendChild(white);
   entry.appendChild(black);
 
- //gameLogDiv.scrollTop = gameLogDiv.scrollHeight;
+  //gameLogDiv.scrollTop = gameLogDiv.scrollHeight;
 }
