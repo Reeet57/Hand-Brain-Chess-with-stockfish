@@ -25,7 +25,7 @@ function resizePlayerUi(boardSize) {
   let uiHeight = uiWidth / 2;
 
   let leftMargin = uiWidth * 0.05;
-  let topMargin = uiHeight * 0.05;
+  let topMargin = uiHeight * 0.2;
 
   whiteBrainDiv.style.width = uiWidth + "px";
   whiteHandDiv.style.width = uiWidth + "px";
@@ -52,7 +52,6 @@ function resizePlayerUi(boardSize) {
 }
 
 function updateGameUi(game) {
-  console.log("updateGameUi", game, game.getTurn());
   // Uppdaterar användargränssnittet för spelet
   let waitingOpacity = 0.2;
   let brainSelectedOpacity = 0.7;
@@ -204,8 +203,45 @@ function createPlayerUi(game, uiDiv) {
 }
 
 function createUi(game) {
-createPlayerSelectionUi(game);
-gameLogListDiv.innerHTML = "";
+  createPlayerSelectionUi(game);
+  gameLogListDiv.innerHTML = "";
+
+  function showPrevMove() {
+     let currMoveNumber = game.viewingHistoricMoveNumber;
+    if (currMoveNumber === undefined) {
+      currMoveNumber = game.chessLogic.history().length;
+      
+    }
+
+    let prevMoveNumber = currMoveNumber - 1;
+
+    if (prevMoveNumber > 0) {
+      viewHistoricMove(game, prevMoveNumber);
+    }
+  }
+
+  function showNextMove() {
+    if ( game.viewingHistoricMoveNumber === undefined) {
+      return
+    }
+    
+    let nextMoveNumber = game.viewingHistoricMoveNumber + 1;
+
+    if (nextMoveNumber <= game.chessLogic.history().length ) {
+      viewHistoricMove(game, nextMoveNumber);
+    }
+  }
+
+  document.body.onkeydown = function (event) {
+    if (event.key === "ArrowLeft") {
+      showPrevMove();
+    } else if (event.key === "ArrowRight") {
+     showNextMove();
+    }
+  }
+  
+  document.getElementById("prev").onclick = showPrevMove;
+  document.getElementById("next").onclick = showNextMove;
 }
 
 function createPlayerSelectionUi(game) {
@@ -320,17 +356,50 @@ function createBrainUi(game, uiDiv) {
   createBrainPieceUi(game, container, side, "k");
 }
 
+function viewHistoricMove(game, moveNumber) {
+  let history = game.chessLogic.history({ verbose: true })
+  let historicMove = history[moveNumber - 1];
+
+  clearMoveHighlight(game);
+  document.getElementById("move-" + moveNumber).style.fontWeight = "bold";
+
+  //återställer brädet när sissta draget tittas på
+  if (moveNumber === history.length) {
+    game.viewingHistoricMoveNumber = undefined;
+    game.board.position(game.chessLogic.fen());
+    return;
+  }
+
+  game.viewingHistoricMoveNumber = moveNumber;
+  game.board.position(historicMove.after);
+
+}
+
+function clearMoveHighlight(game) {
+
+for (let i = 0; i < game.chessLogic.history().length; i++) {
+    let move = document.getElementById("move-" + (i + 1));
+    if (move) {
+      move.style.fontWeight = "normal";
+    }
+  }
+
+}
+
 function addGameLogEntry (game) {
 let history = game.chessLogic.history({ verbose: true })
 let lastMove = history[history.length - 1];
-let moveNumber = history.length + 1;
+let moveNumber = history.length;
+ clearMoveHighlight(game);
+
   if (history.length %2 === 0) {
 let black = document.getElementById("move-" + moveNumber);
   black.innerText = lastMove.from + " " + lastMove.to;
   black.className = "black";
   black.onclick = function () {
-    game.board.position(lastMove.after);
+    viewHistoricMove(game, moveNumber);
   };
+ 
     return
   }
 
@@ -340,6 +409,7 @@ let black = document.getElementById("move-" + moveNumber);
   let moveNumberDiv = document.createElement("div");
   let  white = document.createElement("div");
   let black = document.createElement("div");
+  white.id = "move-" + moveNumber;
   black.id = "move-" + (moveNumber + 1);
 
   entry.className = "entry";
@@ -350,7 +420,7 @@ moveNumberDiv.innerText = rowNumber + ".";
   white.innerText = lastMove.from + " " + lastMove.to;
 
   white.onclick = function () {
-   game.board.position(lastMove.after);
+   viewHistoricMove(game, moveNumber);
   };
 
   

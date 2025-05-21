@@ -28,6 +28,7 @@ function newGameState(board) {
     blackHandType: undefined,
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
+    viewingHistoricMoveNumber: undefined,
     
 
     makeHandMove: function (move) {
@@ -130,13 +131,11 @@ let config = {
   draggable: true, // Gör pjäserna dragbara med musen
 
   onDragStart: function (source, piece, position, orientation) {
-    console.log("dragstart", source, piece, position, orientation);
     let turn = currentGame.getTurn();
     if (turn.player === "brain") {
       return false; // Förhindra dragning om det är hjärnans tur
     }
     if (!currentGame.chessLogic.fen().startsWith(currentGame.board.fen())) {
-      console.log(currentGame.board.fen(), currentGame.chessLogic.fen());
       console.log("brädet är ej i rätt position");
      return false; // Förhindra dragning om brädet inte är i rätt position
     }
@@ -166,12 +165,10 @@ let config = {
 
     // Hantera promovering om draget är en promotion
     if (validMoves[0].isPromotion()) {
-      console.log(target);
       showPromoAtSquare(
         squareToRowNumber(target),
         squareToColNumber(target),
         function (choice) {
-          console.log("promo Complete", choice);
           if (choice) {
             currentGame.makeHandMove({
               from: source,
@@ -212,7 +209,6 @@ function updateBoardPosition() {
 
   updateGameUi(currentGame);
 
-  console.log("turn", turn);
   if (turn.type === "stockfish") {
     if (turn.player === "brain") {
       // Beräknar bästa draget med hjälp av Stockfish
@@ -255,7 +251,6 @@ function showPromoAtSquare(row, column, onComplete) {
   let left = ((column - 1) / 8) * getBoardSize();
   let top = ((8 - row) / 8) * getBoardSize();
 
-  console.log({left, top, row, column});
 
   promoDiv.style.left = left + "px";
   promoDiv.style.top = top + "px";

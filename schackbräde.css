@@ -148,7 +148,7 @@ padding-top: 1vmin;
 .entry {
     display: flex;
     flex-direction: row;
-    font-size: 1.8vmin;
+    font-size: 3vmin;
     padding: 0.5vmin;
     margin: 0.5vmin;
     background-color: rgba(255, 255, 255, 0.95);
@@ -181,11 +181,11 @@ padding-top: 1vmin;
  }
 
 #buttons > button {
-    font-size: 1vmin;
+    font-size: 2vmin;
 }
 
 .black, .white {
-    width: 6vmin;
+    width: 10vmin;
     margin-left: 1vmin;
     text-align: center;
     cursor: pointer;
@@ -199,7 +199,7 @@ padding-top: 1vmin;
 }
 
 .black:hover {
-    background-color: rgb(94, 94, 94);
+    background-color: rgb(73, 73, 73);
     
 }
 .white:hover {

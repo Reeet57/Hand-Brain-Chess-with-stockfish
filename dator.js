@@ -4,7 +4,6 @@ let stockfish = new Worker("stockfish.js");
 
 function getBestMove(fenPosition, limitedMoves, onBestMove) {
   stockfish.onmessage = function (event) {
-    console.log(event.data);
     if (event.data.startsWith("bestmove ")) {
       // stockfish ger bästa draget med deta format:
       // bestmove f2g1q ponder f3g1
