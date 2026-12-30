@@ -178,6 +178,9 @@ function createPlayerUi(game, uiDiv) {
     }
 
     game.updateGame();
+    if (game.isGameStarted()) {
+      document.getElementById("strength-slider").disabled = true;
+    }
   }
 
   stockfishButton.onclick = function () {

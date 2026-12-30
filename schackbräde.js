@@ -293,11 +293,17 @@ function showPromoAtSquare(row, column, onComplete) {
 // Justerar storleken på schackbrädet och centrerar det i fönstret
 function resizeBoard() {
   const boarddiv = document.getElementById("container");
+  const strengthControl = document.getElementById("strength-control");
   const boardSize = getBoardSize();
   boarddiv.style.width = boardSize + "px";
   boarddiv.style.marginLeft = (window.innerWidth - boardSize) / 2 + "px";
   boarddiv.style.marginTop = (window.innerHeight - boardSize) / 2 + "px";
   currentGame.board.resize();
+
+  strengthControl.style.width = boardSize * 0.17 + "px";
+  strengthControl.style.height = boardSize * 0.65 + "px";
+  strengthControl.style.left = -boardSize * 0.2 + "px";
+  strengthControl.style.top = boardSize * 0.175 + "px";
 
   // Justerar storleken på promoveringsmenyn
   let squareSize = boardSize / 8;
@@ -313,6 +319,7 @@ resizeBoard();
 function playGame() {
   // Skapar ett nytt schackspel
   currentGame = newGameState(currentGame.board);
+  document.getElementById("strength-slider").disabled = false;
 
   //tar bort eventuell game over text
   gameStatusDiv.innerText = "";

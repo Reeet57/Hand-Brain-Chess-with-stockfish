@@ -32,6 +32,12 @@
   </head>
   <body>
     <div id="container" style="position: relative;">
+      <div id="strength-control">
+        <label for="strength-slider">Computer<br />Strength</label>
+        <output id="strength-value" for="strength-slider">15</output>
+        <input id="strength-slider" type="range" min="0" max="20" step="1" value="15" />
+        <div class="strength-labels"><span>OFF</span><span>MAX</span></div>
+      </div>
       <div id="board"></div> 
       <button id="start">New Game</button>
       <button id="show-info">Help</button>

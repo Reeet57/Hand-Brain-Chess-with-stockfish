@@ -9,6 +9,53 @@
     user-select: none;
 }
 
+#strength-control {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 1vmin 0.5vmin;
+    border: 1px solid rgba(42, 52, 65, 0.25);
+    border-radius: 1.5vmin;
+    background: linear-gradient(160deg, #fff, #eaf0f6);
+    color: #263445;
+    box-shadow: 0 0.5vmin 1.5vmin rgba(25, 39, 55, 0.16);
+    font: 600 clamp(9px, 1.6vmin, 15px)/1.2 sans-serif;
+    text-align: center;
+}
+
+#strength-control output {
+    color: #2874bd;
+    font-size: 1.2em;
+    font-variant-numeric: tabular-nums;
+}
+
+#strength-slider {
+    width: 72%;
+    height: 68%;
+    margin: 0;
+    accent-color: #2874bd;
+    cursor: pointer;
+    writing-mode: vertical-lr;
+    direction: rtl;
+}
+
+#strength-slider:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.strength-labels {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    color: #657487;
+    font-size: 0.8em;
+}
+
 #promo > div {
 padding: 8px;
 }

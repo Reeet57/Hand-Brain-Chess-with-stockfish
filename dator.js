@@ -1,6 +1,20 @@
 "use strict";
 
 let stockfish = new Worker("stockfish.js");
+let stockfishSearchDepth = 15;
+
+const strengthSlider = document.getElementById("strength-slider");
+const strengthValue = document.getElementById("strength-value");
+
+strengthSlider.addEventListener("input", function () {
+  stockfishSearchDepth = Number(strengthSlider.value);
+  strengthValue.textContent =
+    stockfishSearchDepth === 0 || stockfishSearchDepth === 20
+      ? stockfishSearchDepth === 0
+        ? "OFF"
+        : "MAX"
+      : String(stockfishSearchDepth);
+});
 
 function getBestMove(fenPosition, limitedMoves, onBestMove) {
   stockfish.onmessage = function (event) {
@@ -25,8 +39,10 @@ function getBestMove(fenPosition, limitedMoves, onBestMove) {
 
   if (limitedMoves && limitedMoves.length > 0) {
     // Om vi ska begränsa oss till vissa drag, skicka dem till Stockfish för att begränsa sökningen
-    stockfish.postMessage("go depth 15 searchmoves " + limitedMoves.join(" "));
+    stockfish.postMessage(
+      "go depth " + Math.max(1, stockfishSearchDepth) + " searchmoves " + limitedMoves.join(" ")
+    );
   } else {
-    stockfish.postMessage("go depth 15");
+    stockfish.postMessage("go depth " + Math.max(1, stockfishSearchDepth));
   }
 }
