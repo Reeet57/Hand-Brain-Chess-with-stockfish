@@ -38,7 +38,7 @@
 
 #strength-slider {
     width: 72%;
-    height: 68%;
+    height: 56%;
     margin: 0;
     accent-color: #111;
     cursor: pointer;
@@ -49,6 +49,12 @@
 #strength-slider:disabled {
     cursor: not-allowed;
     opacity: 0.6;
+}
+
+#confirm-strength {
+    padding: 0.2em 0.4em;
+    font: inherit;
+    cursor: pointer;
 }
 
 #promo > div {

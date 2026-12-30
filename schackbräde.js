@@ -26,6 +26,7 @@ function newGameState(board) {
     whiteHandType: undefined,
     blackBrainType: undefined,
     blackHandType: undefined,
+    strengthConfirmed: false,
     whiteBrainPiece: undefined,
     blackBrainPiece: undefined,
     viewingHistoricMoveNumber: undefined,
@@ -130,6 +131,9 @@ let config = {
   draggable: true, // Gör pjäserna dragbara med musen
 
   onDragStart: function (source, piece, position, orientation) {
+    if (currentGame.isGameStarted() && !currentGame.strengthConfirmed) {
+      return false;
+    }
     let turn = currentGame.getTurn();
     if (turn.player === "brain") {
       return false; // Förhindra dragning om det är hjärnans tur
@@ -141,6 +145,9 @@ let config = {
   },
 
   onDrop: function (source, target, sideAndPiece, newPosition, oldPosition) {
+    if (currentGame.isGameStarted() && !currentGame.strengthConfirmed) {
+      return "snapback";
+    }
     let turn = currentGame.getTurn();
     if (turn.player === "brain") {
       return "snapback";
@@ -208,6 +215,10 @@ function updateBoardPosition() {
 
   updateGameUi(currentGame);
 
+  if (!currentGame.strengthConfirmed) {
+    return;
+  }
+
   if (turn.type === "stockfish") {
     if (turn.player === "brain") {
       // Beräknar bästa draget med hjälp av Stockfish
@@ -237,6 +248,17 @@ function updateBoardPosition() {
     }
   }
 }
+
+document.getElementById("confirm-strength").addEventListener("click", function () {
+  if (!currentGame.isGameStarted()) {
+    return;
+  }
+
+  currentGame.strengthConfirmed = true;
+  document.getElementById("strength-slider").disabled = true;
+  updateBoardPosition();
+});
+
 // Beräknar storleken på schackbrädet baserat på fönstrets storlek
 function getBoardSize() {
   let maxWidth = window.innerWidth * 0.45;
@@ -301,7 +323,7 @@ function resizeBoard() {
   currentGame.board.resize();
 
   strengthControl.style.width = boardSize * 0.09 + "px";
-  strengthControl.style.height = boardSize * 0.32 + "px";
+  strengthControl.style.height = boardSize * 0.4 + "px";
   strengthControl.style.left = -boardSize * 0.48 + "px";
   strengthControl.style.top = boardSize * 0.34 + "px";
 
@@ -320,6 +342,7 @@ function playGame() {
   // Skapar ett nytt schackspel
   currentGame = newGameState(currentGame.board);
   document.getElementById("strength-slider").disabled = false;
+  document.getElementById("confirm-strength").hidden = true;
   const strengthControl = document.getElementById("strength-control");
   strengthControl.dataset.gameStarted = "false";
   strengthControl.hidden = true;

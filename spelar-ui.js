@@ -63,7 +63,11 @@ function resizePlayerUi(boardSize) {
 
 function updateGameUi(game) {
   const strengthControl = document.getElementById("strength-control");
+  const strengthSlider = document.getElementById("strength-slider");
+  const confirmStrengthButton = document.getElementById("confirm-strength");
   strengthControl.dataset.gameStarted = String(Boolean(game.isGameStarted()));
+  strengthSlider.disabled = game.strengthConfirmed;
+  confirmStrengthButton.hidden = !game.isGameStarted() || game.strengthConfirmed;
   updateStrengthControlVisibility();
 
   // Uppdaterar användargränssnittet för spelet
@@ -118,14 +122,14 @@ function updateGameUi(game) {
     if (turn.turn === "black-hand") {
       blackHandDiv.style.opacity = 1;
       blackBrainDiv.style.opacity = brainSelectedOpacity;
-      thinkingBlack.style.display = "block";
+      thinkingBlack.style.display = game.strengthConfirmed ? "block" : "none";
     } else {
       thinkingBlack.style.display = "none";
     }
     if (turn.turn === "white-hand") {
       whiteHandDiv.style.opacity = 1;
       whiteBrainDiv.style.opacity = brainSelectedOpacity;
-      thinkingWhite.style.display = "block";
+      thinkingWhite.style.display = game.strengthConfirmed ? "block" : "none";
     } else {
       thinkingWhite.style.display = "none";
     }
@@ -191,9 +195,6 @@ function createPlayerUi(game, uiDiv) {
     }
 
     game.updateGame();
-    if (game.isGameStarted()) {
-      document.getElementById("strength-slider").disabled = true;
-    }
   }
 
   stockfishButton.onclick = function () {
@@ -331,6 +332,7 @@ function createBrainPieceUi(game, parentDiv, side, piece) {
       turn.side === side &&
       turn.player === "brain" &&
       turn.type === "human" &&
+      (!game.isGameStarted() || game.strengthConfirmed) &&
       isMovable(game, piece)
     ) {
       setBrainSelection(game, piece);
