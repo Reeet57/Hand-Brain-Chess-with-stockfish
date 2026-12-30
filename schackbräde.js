@@ -300,10 +300,10 @@ function resizeBoard() {
   boarddiv.style.marginTop = (window.innerHeight - boardSize) / 2 + "px";
   currentGame.board.resize();
 
-  strengthControl.style.width = boardSize * 0.17 + "px";
-  strengthControl.style.height = boardSize * 0.65 + "px";
-  strengthControl.style.left = -boardSize * 0.2 + "px";
-  strengthControl.style.top = boardSize * 0.175 + "px";
+  strengthControl.style.width = boardSize * 0.09 + "px";
+  strengthControl.style.height = boardSize * 0.32 + "px";
+  strengthControl.style.left = -boardSize * 0.48 + "px";
+  strengthControl.style.top = boardSize * 0.34 + "px";
 
   // Justerar storleken på promoveringsmenyn
   let squareSize = boardSize / 8;

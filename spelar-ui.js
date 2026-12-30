@@ -63,7 +63,7 @@ function resizePlayerUi(boardSize) {
 
 function updateGameUi(game) {
   const strengthControl = document.getElementById("strength-control");
-  strengthControl.dataset.gameStarted = String(game.isGameStarted());
+  strengthControl.dataset.gameStarted = String(Boolean(game.isGameStarted()));
   updateStrengthControlVisibility();
 
   // Uppdaterar användargränssnittet för spelet
