@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Schack</title>
+    <title>Chess</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css"
@@ -33,8 +33,8 @@
   <body>
     <div id="container" style="position: relative;">
       <div id="board"></div> 
-      <button id="start">Nytt parti</button>
-      <button id="show-info">Hjälp</button>
+      <button id="start">New Game</button>
+      <button id="show-info">Help</button>
       <div id="game-status"></div>
       <div id="promo">
         <div id="promo-queen">Queen</div>
@@ -51,20 +51,19 @@
         <div id="list">
         </div>
         <div id="buttons">
-          <button id="prev">Föregående</button>
-          <button id="next">Nästa</button>
+          <button id="prev">Previous</button>
+          <button id="next">Next</button>
           
         </div>
       </div>
     </div>
      <div id="info-text">
-      <h2>Hand och Hjärna</h2>
-      <p>Hand och hjärna är en schackvariant där två spelare samarbetar mot ett annat lag av två spelare.</p>
-      <p>En spelare är hjärnan och bestämmer vilken pjäs som ska flyttas (t.ex. springare),
-      medan den andra är handen och väljer själv vilket drag som görs med den pjäsen.</p>
-      <p>Både hjärnan och handen kan vara människa eller dator i detta program.</p>
-      <p>För att spela, välj först vilken typ av spelare som ska spelas av hjärnorna och händerna för både vit och svart.</p>
-      <button id="hide-info">Till spelet</button>
+      <h2>Hand and Brain</h2>
+      <p>Hand and Brain is a chess variant where two-player teams work together against each other.</p>
+      <p>One player is the brain and names a piece type (for example, a knight). The other player is the hand and chooses which move to make with that piece.</p>
+      <p>In this program, either the brain or the hand can be human or computer-controlled.</p>
+      <p>To play, choose the player type for each brain and hand, for both White and Black.</p>
+      <button id="hide-info">Back to Game</button>
 </div>
     <script src="spelar-ui.js"></script>
     <script src="dator.js"></script>

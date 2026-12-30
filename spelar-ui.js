@@ -126,16 +126,16 @@ function createPlayerUi(game, uiDiv) {
   let titelDiv = document.createElement("div");
   titelDiv.className = "titel";
   if (uiDiv === whiteBrainDiv) {
-    titelDiv.innerText = "Vit hjärna";
+    titelDiv.innerText = "White Brain";
   }
   if (uiDiv === whiteHandDiv) {
-    titelDiv.innerText = "Vit hand";
+    titelDiv.innerText = "White Hand";
   }
   if (uiDiv === blackBrainDiv) {
-    titelDiv.innerText = "Svart hjärna";
+    titelDiv.innerText = "Black Brain";
   }
   if (uiDiv === blackHandDiv) {
-    titelDiv.innerText = "Svart hand";
+    titelDiv.innerText = "Black Hand";
   }
 
   uiDiv.appendChild(titelDiv);
@@ -144,9 +144,9 @@ function createPlayerUi(game, uiDiv) {
   let humanButton = document.createElement("button");
   let onlyHandButton = document.createElement("button");
 
-  stockfishButton.innerText = "Dator";
-  humanButton.innerText = "Människa";
-  onlyHandButton.innerText = "Ingen hjärna (endast hand)";
+  stockfishButton.innerText = "Computer";
+  humanButton.innerText = "Human";
+  onlyHandButton.innerText = "No Brain (Hand Only)";
 
   function onButtonClick(playerType, playerTypeText) {
     stockfishButton.style.display = "none";
@@ -181,13 +181,13 @@ function createPlayerUi(game, uiDiv) {
   }
 
   stockfishButton.onclick = function () {
-    onButtonClick("stockfish", "Dator");
+    onButtonClick("stockfish", "Computer");
   };
   humanButton.onclick = function () {
-    onButtonClick("human", "Människa");
+    onButtonClick("human", "Human");
   };
   onlyHandButton.onclick = function () {
-    onButtonClick("only-hand", "Endast hand");
+    onButtonClick("only-hand", "Hand Only");
   };
 
   let buttonContainer = document.createElement("div");

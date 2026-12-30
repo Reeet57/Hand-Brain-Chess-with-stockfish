@@ -118,9 +118,9 @@ function squareToRowNumber(square) {
 
 function getSideName(side) {
   if (side === "w") {
-    return "Vit";
+    return "White";
   } else {
-    return "Svart";
+    return "Black";
   }
 }
 
@@ -196,10 +196,10 @@ function updateBoardPosition() {
 
   if (currentGame.chessLogic.isGameOver()) {
     if (currentGame.chessLogic.isDraw()) {
-      gameStatusDiv.innerText = "Det blev remi";
+      gameStatusDiv.innerText = "Draw";
     } else {
       gameStatusDiv.innerText =
-        getSideName(currentGame.chessLogic.turn()) + " förlorar";
+        getSideName(currentGame.chessLogic.turn()) + " loses";
     }
     return;
   }

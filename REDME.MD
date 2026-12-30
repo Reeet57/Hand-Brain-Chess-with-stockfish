@@ -11,7 +11,7 @@ Two players can share the same device, or you can play alone against the compute
    git clone https://github.com/YOUR-NAME/YOUR-REPO.git
    ```
 3. Open the project folder in VS Code.
-4. Right-click `index.html` and choose **Open with Live Server**.
+4. Right-click `index.html` and choose **Open with Live Server**. It will open the game page, `schackbräde.html`.
 
 The game opens in your browser.
 
