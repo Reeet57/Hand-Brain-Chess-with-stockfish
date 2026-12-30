@@ -14,11 +14,20 @@ const gameLogListDiv = document.getElementById("list");
 
 hideInfoButton.addEventListener("click", function () {
   infoText.style.display = "none";
+  updateStrengthControlVisibility();
 });
 
 showInfoButton.addEventListener("click", function () {
   infoText.style.display = "flex";
+  updateStrengthControlVisibility();
 });
+
+function updateStrengthControlVisibility() {
+  const strengthControl = document.getElementById("strength-control");
+  strengthControl.hidden =
+    strengthControl.dataset.gameStarted !== "true" ||
+    infoText.style.display !== "none";
+}
 
 function resizePlayerUi(boardSize) {
   let uiWidth = boardSize / 2;
@@ -53,6 +62,10 @@ function resizePlayerUi(boardSize) {
 }
 
 function updateGameUi(game) {
+  const strengthControl = document.getElementById("strength-control");
+  strengthControl.dataset.gameStarted = String(game.isGameStarted());
+  updateStrengthControlVisibility();
+
   // Uppdaterar användargränssnittet för spelet
   let waitingOpacity = 0.2;
   let brainSelectedOpacity = 0.7;

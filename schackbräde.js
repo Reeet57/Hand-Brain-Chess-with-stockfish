@@ -320,6 +320,9 @@ function playGame() {
   // Skapar ett nytt schackspel
   currentGame = newGameState(currentGame.board);
   document.getElementById("strength-slider").disabled = false;
+  const strengthControl = document.getElementById("strength-control");
+  strengthControl.dataset.gameStarted = "false";
+  strengthControl.hidden = true;
 
   //tar bort eventuell game over text
   gameStatusDiv.innerText = "";
