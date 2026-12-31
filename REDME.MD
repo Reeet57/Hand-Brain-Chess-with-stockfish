@@ -5,13 +5,11 @@ The computer can be your brain, your hand, your opponent's hand or your opponent
 Two players can share the same device, or you can play alone against the computer.
 
 ## How to run
-1. Install [Visual Studio Code](https://code.visualstudio.com/) and the **Live Server** extension.
-2. Clone the repository:
-   ```
-   git clone https://github.com/YOUR-NAME/YOUR-REPO.git
-   ```
-3. Open the project folder in VS Code.
-4. Right-click `index.html` and choose **Open with Live Server**. It will open the game page, `schackbräde.html`.
+## How to run the program
+
+Open this link in your browser:
+
+https://reeet57.github.io/Hand-Brain-Chess-with-stockfish/
 
 The game opens in your browser.
 
