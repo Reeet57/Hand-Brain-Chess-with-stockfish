@@ -261,8 +261,9 @@ document.getElementById("confirm-strength").addEventListener("click", function (
 
 // Beräknar storleken på schackbrädet baserat på fönstrets storlek
 function getBoardSize() {
-  let maxWidth = window.innerWidth * 0.45;
-  let maxHeight = window.innerHeight * 0.8;
+  const mobileLayout = window.matchMedia("(max-width: 700px)").matches;
+  let maxWidth = window.innerWidth * (mobileLayout ? 0.94 : 0.45);
+  let maxHeight = window.innerHeight * (mobileLayout ? 0.72 : 0.8);
 
   return Math.min(maxWidth, maxHeight);
 }
@@ -316,23 +317,29 @@ function showPromoAtSquare(row, column, onComplete) {
 function resizeBoard() {
   const boarddiv = document.getElementById("container");
   const strengthControl = document.getElementById("strength-control");
+  const mobileLayout = window.matchMedia("(max-width: 700px)").matches;
   const boardSize = getBoardSize();
   boarddiv.style.width = boardSize + "px";
   boarddiv.style.marginLeft = (window.innerWidth - boardSize) / 2 + "px";
-  boarddiv.style.marginTop = (window.innerHeight - boardSize) / 2 + "px";
+  boarddiv.style.marginTop = mobileLayout
+    ? Math.max(48, window.innerHeight * 0.03) + "px"
+    : (window.innerHeight - boardSize) / 2 + "px";
+  gameStatusDiv.style.top = mobileLayout ? boardSize * 0.45 + "px" : "";
   currentGame.board.resize();
 
-  strengthControl.style.width = boardSize * 0.09 + "px";
-  strengthControl.style.height = boardSize * 0.4 + "px";
-  strengthControl.style.left = -boardSize * 0.48 + "px";
-  strengthControl.style.top = boardSize * 0.34 + "px";
+  if (!mobileLayout) {
+    strengthControl.style.width = boardSize * 0.09 + "px";
+    strengthControl.style.height = boardSize * 0.4 + "px";
+    strengthControl.style.left = -boardSize * 0.48 + "px";
+    strengthControl.style.top = boardSize * 0.34 + "px";
+  }
 
   // Justerar storleken på promoveringsmenyn
   let squareSize = boardSize / 8;
   promoDiv.style.width = squareSize + "px";
 
   // Uppdaterar spelar uin
-  resizePlayerUi(boardSize);
+  resizePlayerUi(boardSize, mobileLayout);
 }
 window.addEventListener("resize", resizeBoard);
 resizeBoard();
