@@ -281,6 +281,10 @@ padding-top: 1vmin;
         overflow-x: hidden;
     }
 
+    #board, #board * {
+        touch-action: none;
+    }
+
     #start, #show-info {
         top: -44px;
         font-size: 14px;
