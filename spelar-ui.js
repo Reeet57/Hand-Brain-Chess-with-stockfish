@@ -29,55 +29,7 @@ function updateStrengthControlVisibility() {
     infoText.style.display !== "none";
 }
 
-function resizePlayerUi(boardSize, mobileLayout) {
-  const strengthControl = document.getElementById("strength-control");
-
-  if (mobileLayout) {
-    const gap = 8;
-    const brainHeight = Math.max(88, Math.min(104, boardSize * 0.24));
-    const handHeight = 88;
-    const strengthHeight = 54;
-    const logHeight = Math.max(120, Math.min(190, boardSize * 0.35));
-    const whiteBrainTop = boardSize + gap;
-    const blackBrainTop = whiteBrainTop + brainHeight + gap;
-    const handTop = blackBrainTop + brainHeight + gap;
-    const strengthTop = handTop + handHeight + gap;
-    const logTop = strengthTop + strengthHeight + gap;
-    const handWidth = (boardSize - gap) / 2;
-
-    for (const brainDiv of [whiteBrainDiv, blackBrainDiv]) {
-      brainDiv.style.width = boardSize + "px";
-      brainDiv.style.height = brainHeight + "px";
-      brainDiv.style.left = "0px";
-    }
-
-    whiteBrainDiv.style.top = whiteBrainTop + "px";
-    blackBrainDiv.style.top = blackBrainTop + "px";
-
-    for (const handDiv of [whiteHandDiv, blackHandDiv]) {
-      handDiv.style.width = handWidth + "px";
-      handDiv.style.height = handHeight + "px";
-      handDiv.style.top = handTop + "px";
-    }
-
-    whiteHandDiv.style.left = "0px";
-    blackHandDiv.style.left = handWidth + gap + "px";
-
-    strengthControl.style.width = boardSize + "px";
-    strengthControl.style.height = strengthHeight + "px";
-    strengthControl.style.left = "0px";
-    strengthControl.style.top = strengthTop + "px";
-
-    gameLogDiv.style.width = boardSize + "px";
-    gameLogDiv.style.height = logHeight + "px";
-    gameLogDiv.style.top = logTop + "px";
-    gameLogDiv.style.left = "0px";
-    document.getElementById("container").style.height =
-      logTop + logHeight + "px";
-    return;
-  }
-
-  document.getElementById("container").style.height = "";
+function resizePlayerUi(boardSize) {
   let uiWidth = boardSize / 2;
   let uiHeight = uiWidth / 2;
 
